@@ -254,6 +254,11 @@ function renderDetail(code) {
     h += '<h4>مدفوعات شهرية</h4><table><thead><tr><th>الشهر</th><th>العملة</th><th class="num">سطور</th><th class="num">صافي (عملة الحركة)</th><th class="num">صافي (جنيه)</th></tr></thead><tbody>'
       + mpy.map(function (m) { return '<tr><td>' + m.month + '</td><td>' + m.currency + '</td><td class="num">' + m.rows + '</td><td class="num">' + fmt(m.native) + '</td><td class="num">' + fmt(m.egp) + '</td></tr>'; }).join("") + '</tbody></table>';
   }
+  var rows = (HIST.rows || []).filter(function (r) { return r.v === code; });
+  if (rows.length) {
+    h += '<h4>كشف المورد سطر بسطر (' + rows.length + ' سطر)</h4><div style="max-height:480px;overflow:auto;"><table><thead><tr><th>التاريخ</th><th>السند</th><th>الفاتورة</th><th>البيان</th><th class="num">المبلغ (عملة الحركة)</th><th>العملة</th><th class="num">المبلغ (جنيه)</th><th class="num">الرصيد (جنيه)</th></tr></thead><tbody>'
+      + rows.map(function (r) { return '<tr><td>' + r.d + '</td><td>' + esc(r.vo) + '</td><td>' + esc(r.inv) + '</td><td>' + esc(r.de) + '</td><td class="num">' + fmt(r.n) + '</td><td>' + esc(r.c) + '</td><td class="num">' + fmt(r.e) + '</td><td class="num">' + fmt(r.b) + '</td></tr>'; }).join("") + '</tbody></table></div>';
+  }
   document.getElementById("detail").innerHTML = h;
 }
 

@@ -1,15 +1,15 @@
 {
- "checkedAt": "2026-12-11T00:14:00+02:00",
- "checkedAtCairo": "2026-12-11 00:14",
+ "checkedAt": "2026-12-11T01:25:00+02:00",
+ "checkedAtCairo": "2026-12-11 01:25",
  "dreamInvoicePull": "complete (121/121 Veninv journal lines — subset only; full purchase match vs 14,614 invoiced PO lines is open)",
  "dreamPaymentPull": "complete (2598/2598)",
  "driveFileLastUpdate": "2026-12-10 23:03",
  "passwordGate": "pending — not applied (do not apply until matching is complete, per Mahmoud)",
  "paymentVerification": "41/41 resolved; VEN000078 residual ONE row (742, -516.67 EGP)",
  "published": true,
- "publishedNote": "Local snap.json updated with non-invoiced lines and adjusted EGP gap; needs re-publishing.",
+ "publishedNote": "Line-by-line vendor rows added: hist.json now includes all 6,810 Drive movements (rows key); vendor detail shows كشف سطر بسطر.",
  "purchasesVsInvoicedPO": "open — invoiced PO lines pull pending",
- "run": 9,
+ "run": 10,
  "purchasesByCurrency": "complete — EGP 1,304,158,321.11 (12,207) / USD 10,002,111.84 (2,403) / EUR 158,063.92 (4)",
  "purchasesUsdByVendor": "15/17 matched; open VEN000046 +20,000, VEN000051 +12,000 (Veninv USD debits)",
  "purchasesEgpByVendor": "open — total diff -12,050,456.31 EGP",
@@ -17,5 +17,6 @@
  "purchasesEgpGap": "-15,999,809.66 (final per-vendor count, 12,207 rows; corrected from -14,515,240.31 chunk estimate)",
  "egpPerVendor": "complete: 3 of 23 match exactly (VEN000018, VEN000040, VEN000126)",
  "nonInvoicedLines": "254 rows, 8,908,233.37 EGP (Received 148 / 8,802,741.70)",
- "purchasesEgpGapAdjusted": "-7,091,576.29 (invoiced + non-invoiced lines vs Drive)"
+ "purchasesEgpGapAdjusted": "-7,091,576.29 (invoiced + non-invoiced lines vs Drive)",
+ "lineByLineRows": "complete — 6,810 rows in hist.json, 0 mismatches vs statement totalRows"
 }
