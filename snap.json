@@ -2059,7 +2059,7 @@
   }
  ],
  "dreamPurchasesByCurrency": {
-  "note": "سطور أوامر الشراء المفوترة (14,614 سطرًا) مفصولة بالعملة من رأس الأمر — جنيه لوحده، دولار لوحده، يورو لوحده، بدون خلط أو تحويل. الجنيه: عدّ مباشر مورد بمورد لكل 12,207 سطرًا (اكتمل 23:52 بعد إضافة الصفحة الناقصة $skip=8500). تصحيح: إجمالي الجنيه من العدّ المباشر 1,302,673,751.76 — أقل بـ 1,484,569.35 من تقدير الشرائح اليدوي السابق (1,304,158,321.11)، فالفرق الحقيقي مقابل Drive هو −15,999,809.66 وليس −14,515,240.31.",
+  "note": "سطور أوامر الشراء المفوترة (14,614 سطرًا) مفصولة بالعملة من رأس الأمر — جنيه لوحده، دولار لوحده، يورو لوحده، بدون خلط أو تحويل. الجنيه المفوتر: عدّ مباشر مورد بمورد لكل 12,207 سطرًا (اكتمل 23:52): Dream 1,302,673,751.76 مقابل Drive 1,318,673,561.42 — فرق −15,999,809.66. وإضافة السطور غير المفوترة (254 سطرًا، 8,908,233.37 — منها 8,802,741.70 «مستلم») تنزّل الفرق إلى −7,091,576.29.",
   "EGP": {
    "rows": 12207,
    "total": 1302673751.76
@@ -2906,5 +2906,142 @@
    "difference": 0.0
   }
  },
- "dreamPurchasesEgpByVendorNote": "3 مطابقون تمامًا (VEN000018، VEN000040، VEN000126). أكبر الفروق: VEN000057 −7,579,400 (بلا سطور أوامر مفوترة إطلاقًا — مشترياته قيود Veninv فقط)، VEN000014 −6,251,696.28، VEN000022 −1,588,944، VEN000031 −782,402.85. الوحيد الذي فيه Dream أعلى من Drive بفرق كبير: VEN000045 +2,254,670.50. باقي الفروق أقل من 650 ألفًا للمورد."
+ "dreamPurchasesEgpByVendorNote": "3 مطابقون تمامًا (VEN000018، VEN000040، VEN000126). أكبر الفروق: VEN000057 −7,579,400 (بلا سطور أوامر مفوترة إطلاقًا — مشترياته قيود Veninv فقط)، VEN000014 −6,251,696.28، VEN000022 −1,588,944، VEN000031 −782,402.85. الوحيد الذي فيه Dream أعلى من Drive بفرق كبير: VEN000045 +2,254,670.50. باقي الفروق أقل من 650 ألفًا للمورد.",
+ "dreamNonInvoicedLines": {
+  "rows": 254,
+  "totalEgp": 8908233.37,
+  "byStatus": {
+   "Received": {
+    "rows": 148,
+    "totalEgp": 8802741.7
+   },
+   "Backorder": {
+    "rows": 92,
+    "totalEgp": 105491.67
+   },
+   "Canceled": {
+    "rows": 14,
+    "totalEgp": 0.0
+   }
+  },
+  "note": "كل سطور أوامر الشراء غير المفوترة (254 سطرًا، كلها بالجنيه): 148 سطرًا «مستلم» 8,802,741.70 + 92 سطرًا «طلب متأخر» 105,491.67 + 14 سطرًا «ملغى» صفر. لا يوجد عمود للمبلغ المفوتر في PurchaseOrderLines (فُحصت كل الأعمدة الـ 127 في 2026-12-11 00:13 — لا يوجد InvoicedAmount/Quantity)."
+ },
+ "dreamPurchasesEgpAdjusted": {
+  "VEN000006": {
+   "adjustedEgp": 31399730.7,
+   "driveEgp": 30690435.15,
+   "adjustedDifference": 709295.55
+  },
+  "VEN000009": {
+   "adjustedEgp": 91309773.0,
+   "driveEgp": 89257273.0,
+   "adjustedDifference": 2052500.0
+  },
+  "VEN000010": {
+   "adjustedEgp": 113261588.75,
+   "driveEgp": 110404162.35,
+   "adjustedDifference": 2857426.4
+  },
+  "VEN000012": {
+   "adjustedEgp": 2561805.0,
+   "driveEgp": 2859015.0,
+   "adjustedDifference": -297210.0
+  },
+  "VEN000014": {
+   "adjustedEgp": 673859634.27,
+   "driveEgp": 678489661.75,
+   "adjustedDifference": -4630027.48
+  },
+  "VEN000018": {
+   "adjustedEgp": 14086630.5,
+   "driveEgp": 14017596.5,
+   "adjustedDifference": 69034.0
+  },
+  "VEN000019": {
+   "adjustedEgp": -560465.0,
+   "driveEgp": -557475.0,
+   "adjustedDifference": -2990.0
+  },
+  "VEN000020": {
+   "adjustedEgp": -370558.43,
+   "driveEgp": -438390.2,
+   "adjustedDifference": 67831.77
+  },
+  "VEN000022": {
+   "adjustedEgp": 55486600.0,
+   "driveEgp": 57212514.0,
+   "adjustedDifference": -1725914.0
+  },
+  "VEN000023": {
+   "adjustedEgp": -1003958.9,
+   "driveEgp": -823567.94,
+   "adjustedDifference": -180390.96
+  },
+  "VEN000026": {
+   "adjustedEgp": 48925419.4,
+   "driveEgp": 48931297.9,
+   "adjustedDifference": -5878.5
+  },
+  "VEN000031": {
+   "adjustedEgp": 69934142.0,
+   "driveEgp": 70270076.85,
+   "adjustedDifference": -335934.85
+  },
+  "VEN000032": {
+   "adjustedEgp": 26424482.6,
+   "driveEgp": 26007792.25,
+   "adjustedDifference": 416690.35
+  },
+  "VEN000036": {
+   "adjustedEgp": 3152620.0,
+   "driveEgp": 3126200.0,
+   "adjustedDifference": 26420.0
+  },
+  "VEN000038": {
+   "adjustedEgp": -314085.76,
+   "driveEgp": -335829.69,
+   "adjustedDifference": 21743.93
+  },
+  "VEN000040": {
+   "adjustedEgp": 337920.0,
+   "driveEgp": 337920.0,
+   "adjustedDifference": 0.0
+  },
+  "VEN000045": {
+   "adjustedEgp": 126594963.0,
+   "driveEgp": 124441587.5,
+   "adjustedDifference": 2153375.5
+  },
+  "VEN000049": {
+   "adjustedEgp": 12805281.0,
+   "driveEgp": 12834951.0,
+   "adjustedDifference": -29670.0
+  },
+  "VEN000050": {
+   "adjustedEgp": 13898463.0,
+   "driveEgp": 14313703.0,
+   "adjustedDifference": -415240.0
+  },
+  "VEN000053": {
+   "adjustedEgp": 22512950.0,
+   "driveEgp": 22647950.0,
+   "adjustedDifference": -135000.0
+  },
+  "VEN000055": {
+   "adjustedEgp": 2998920.0,
+   "driveEgp": 3127158.0,
+   "adjustedDifference": -128238.0
+  },
+  "VEN000057": {
+   "adjustedEgp": 0.0,
+   "driveEgp": 7579400.0,
+   "adjustedDifference": -7579400.0
+  },
+  "VEN000126": {
+   "adjustedEgp": 4280130.0,
+   "driveEgp": 4280130.0,
+   "adjustedDifference": 0.0
+  }
+ },
+ "dreamPurchasesEgpAdjustedNote": "المفوتر + غير المفوتر (كل سطور أوامر الشراء 14,868): Dream 1,311,581,985.13 مقابل Drive 1,318,673,561.42 — الفرق ينزل من −15,999,809.66 إلى −7,091,576.29. الباقي أغلبه: VEN000057 −7,579,400 (ملوش سطور أوامر أصلًا — قيود Veninv فقط)، VEN000014 −4,630,027.48، VEN000022 −1,725,914؛ ويقابلهم موردون أصبح Dream فيها أعلى من Drive بعد الإضافة (VEN000010 +2,857,426.40، VEN000045 +2,153,375.50، VEN000009 +2,052,500)."
 }
