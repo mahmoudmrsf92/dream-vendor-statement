@@ -1,0 +1,29 @@
+name: Lock dashboard (encrypt snapshots)
+on:
+  workflow_dispatch:
+jobs:
+  encrypt:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Refuse if already encrypted
+        run: |
+          node -e "const s=require('./snap.json'); if(s && s.c && s.s){console.log('snap.json is already an encrypted box — nothing to do.'); process.exit(1);} console.log('snap.json is plaintext — proceeding.');"
+      - name: Encrypt snapshots with DASHBOARD_PASSWORD secret
+        env:
+          DASHBOARD_PASSWORD: ${{ secrets.DASHBOARD_PASSWORD }}
+        run: node scripts/encrypt-snapshot.mjs
+      - name: Swap encrypted files in place and commit
+        run: |
+          mv snap.encrypted.json snap.json
+          mv hist.encrypted.json hist.json
+          git config user.name "shalby-lock"
+          git config user.email "shalby-lock@users.noreply.github.com"
+          git add snap.json hist.json
+          git diff --cached --quiet && echo "No changes to commit." || git commit -m "Lock dashboard with password (encrypted snapshots)"
+          git push
