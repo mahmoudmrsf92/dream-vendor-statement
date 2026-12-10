@@ -127,6 +127,25 @@
       <thead><tr><th>كود المورد</th><th class="num">Dream (صافي)</th><th class="num">Drive (صافي)</th><th class="num">الفرق</th><th>الحالة</th></tr></thead>
       <tbody id="verPayBody"></tbody>
     </table>
+    <h3>المشتريات مفصولة بالعملة — سطور أوامر الشراء المفوترة في Dream (14,614 سطرًا)</h3>
+    <div class="note">الجنيه بالجنيه، والدولار بالدولار، واليورو باليورو — من غير خلط ولا تحويل. العملة من رأس أمر الشراء (CurrencyCode) لكل سطر.</div>
+    <div id="currCards"></div>
+    <table>
+      <thead><tr><th>العملة</th><th class="num">عدد السطور</th><th class="num">إجمالي Dream</th><th class="num">إجمالي Drive (مشتريات)</th><th class="num">الفرق</th><th>الحالة</th></tr></thead>
+      <tbody id="currBody"></tbody>
+    </table>
+    <h3>مشتريات الدولار مورد بمورد — Dream مقابل Drive</h3>
+    <div class="note">15 من 17 موردًا مطابقين تمامًا. الفرق الكلي +32,000 دولار من موردين فقط: VEN000046 (+20,000) و VEN000051 (+12,000) — وهما بالظبط مبلغا خصم Veninv بالدولار في دفتر فواتير Dream، فالفرق مفسَّر كخصم/مرتجع في دفتر الفواتير وليس سطورًا ناقصة.</div>
+    <table>
+      <thead><tr><th>كود المورد</th><th>اسم المورد</th><th class="num">سطور Dream</th><th class="num">Dream (دولار)</th><th class="num">Drive (دولار)</th><th class="num">الفرق</th><th>مطابق؟</th></tr></thead>
+      <tbody id="usdBody"></tbody>
+    </table>
+    <h3>رصيد آخر المدة لكل مورد — واللي مختلف يُراجَع</h3>
+    <div class="note">رصيد Drive من كشف الحساب الكامل؛ والرصيد المشتق من Dream = رصيد Drive + فرق مدفوعات Dream (حيث توجد مدفوعات Dream). معادلة الرصيد المتحقق عليها لكل الـ 57 موردًا: الرصيد الختامي = الافتتاحي − المشتريات + المدفوعات + أخرى (بالجنيه).</div>
+    <table>
+      <thead><tr><th>كود المورد</th><th>اسم المورد</th><th class="num">رصيد آخر المدة — Drive (جنيه)</th><th class="num">رصيد آخر المدة — Dream (جنيه)</th><th class="num">الفرق</th><th>الحالة</th></tr></thead>
+      <tbody id="closeBody"></tbody>
+    </table>
     <h3>التحقق على مستوى السندات</h3>
     <table>
       <thead><tr><th>السند</th><th>كود المورد</th><th class="num">القيمة</th><th>مطابق؟</th><th>ملاحظة</th></tr></thead>
@@ -278,14 +297,38 @@ function renderSummary() {
   document.getElementById("verPayBody").innerHTML = v.payments.map(function (r) {
     return '<tr><td>' + r.vendor + ' — ' + esc(vendorName(r.vendor)) + '</td><td class="num">' + fmt(r.dreamNet) + '</td><td class="num">' + fmt(r.driveNet) + '</td><td class="num">' + fmt(r.difference) + '</td><td>' + esc(r.note) + '</td></tr>';
   }).join("");
+  var pc = SNAP.dreamPurchasesByCurrency;
+  if (pc) {
+    document.getElementById("currCards").innerHTML =
+      '<div class="cards">'
+      + '<div class="card"><div class="num">' + fmt0(pc.EGP.total) + '</div><div class="label">مشتريات Dream — جنيه (' + pc.EGP.rows.toLocaleString("en-US") + ' سطر)</div></div>'
+      + '<div class="card"><div class="num">' + fmt0(pc.USD.total) + '</div><div class="label">مشتريات Dream — دولار (' + pc.USD.rows.toLocaleString("en-US") + ' سطر)</div></div>'
+      + '<div class="card"><div class="num">' + fmt0(pc.EUR.total) + '</div><div class="label">مشتريات Dream — يورو (' + pc.EUR.rows + ' سطور، PO-000746، VEN000047)</div></div>'
+      + '</div>';
+    document.getElementById("currBody").innerHTML = ["EGP", "USD", "EUR"].map(function (c) {
+      var d = pc.driveComparison[c];
+      return '<tr><td>' + c + '</td><td class="num">' + pc[c].rows.toLocaleString("en-US") + '</td><td class="num">' + fmt(pc[c].total) + '</td><td class="num">' + fmt(d.drive) + '</td><td class="num">' + fmt(d.difference) + '</td><td>' + (d.difference === 0 ? '<span class="badge ok">مطابق ✓</span>' : '<span class="badge partial">فرق — يُراجَع</span>') + '</td></tr>';
+    }).join("");
+  }
+  if (SNAP.dreamPurchasesUsdByVendor) {
+    document.getElementById("usdBody").innerHTML = SNAP.dreamPurchasesUsdByVendor.map(function (r) {
+      return '<tr><td>' + r.vendor + '</td><td>' + esc(r.name || "") + '</td><td class="num">' + r.dreamLines + '</td><td class="num">' + fmt(r.dreamTotalUsd) + '</td><td class="num">' + fmt(r.driveTotalUsd) + '</td><td class="num">' + fmt(r.difference) + '</td><td>' + (r.match ? '<span class="badge ok">مطابق ✓</span>' : '<span class="badge partial">فرق!</span>') + '</td></tr>';
+    }).join("");
+  }
+  if (SNAP.closingReview) {
+    document.getElementById("closeBody").innerHTML = SNAP.closingReview.map(function (r) {
+      var badge = r.status === "match" ? '<span class="badge ok">مطابق ✓</span>' : (r.status === "REVIEW" ? '<span class="badge partial">يُراجَع!</span>' : '<span class="badge">Drive فقط</span>');
+      return '<tr><td>' + r.vendor + '</td><td>' + esc(r.name || "") + '</td><td class="num">' + fmt(r.closingEgp) + '</td><td class="num">' + fmt(r.dreamClosingEgp) + '</td><td class="num">' + fmt(r.difference) + '</td><td>' + badge + ' ' + esc(r.note || "") + '</td></tr>';
+    }).join("");
+  }
   document.getElementById("verVouchBody").innerHTML = v.vouchers.map(function (r) {
     return '<tr><td>' + r.voucher + '</td><td>' + r.vendor + '</td><td class="num">' + fmt(r.dream ?? r.drive) + '</td><td>' + (r.match ? '<span class="badge ok">مطابق ✓</span>' : 'فرق') + '</td><td>' + esc(r.note) + '</td></tr>';
   }).join("");
   document.getElementById("pendingBox").innerHTML =
-    '1) <strong>مدفوعات Dream الكاملة:</strong> 2,098 سطر من أصل 2,598 لم تُجمَّع بعد من الـ API — التجميع الكامل يحتاج أداة (إكسل / Power BI على OData) أو قائمة أرصدة الموردين من واجهة Dynamics. أرصدة كشف الحساب الحالية من Drive (الكامل) وهي الموثّقة أعلاه لموردين.<br>'
-    + '2) <strong>بوابة الباسوورد:</strong> جاهزة في الكود ولم تُطبَّق بعد — تُطبَّق بسكربت scripts/encrypt-snapshot.mjs باستخدام باسوورد الداشبورد الحقيقي (DASHBOARD_PASSWORD)، وبعدها تُستبدل snap.json و hist.json بالنسخ المشفّرة.<br>'
-    + '3) <strong>المبيعات:</strong> غير متاحة بحساب المستخدم الحالي في Dream (كل كيانات المبيعات/العملاء محظورة) — لا يوجد إجمالي مبيعات في هذا الداشبورد ولم يُخترع أي رقم.<br>'
-    + '4) <strong>النشر:</strong> لم يُنشر على GitHub بعد — الملفات محلية فقط في هذا الإصدار.<br>'
+    '1) <strong>مدفوعات Dream الكاملة:</strong> اكتمل السحب (2,598/2,598 سطرًا) والتحقق سطرًا بسطرًا: 39 من 41 موردًا متطابقون تمامًا. باقي فرقان مفتوحان: VEN000062 (1,258.88 جنيه في الدائن) و VEN000078 (44 سطرًا دائنًا إضافيًا، 127,474.62 جنيه) — وهما الموردان الوحيدان المختلفان في رصيد آخر المدة (انظر جدول الأرصدة أعلاه).<br>'
+    + '2) <strong>مشتريات Dream مفصولة بالعملة:</strong> اكتمل فصل الـ 14,614 سطرًا المفوترة: جنيه 1,304,158,321.11 / دولار 10,002,111.84 / يورو 158,063.92 (اليورو مطابق تمامًا). الدولار مورد بمورد: 15 من 17 مطابقين؛ الفرق +32,000 من VEN000046 و VEN000051 فقط ويساوي خصم Veninv بالدولار. الجنيه مورد بمورد لسه مفتوح (الفرق الكلي −12,050,456.31 جنيه).<br>'
+    + '3) <strong>بوابة الباسوورد:</strong> جاهزة في الكود ولم تُطبَّق بعد — تُطبَّق بسكربت scripts/encrypt-snapshot.mjs باستخدام باسوورد الداشبورد الحقيقي (DASHBOARD_PASSWORD)، وبعدها تُستبدل snap.json و hist.json بالنسخ المشفّرة.<br>'
+    + '4) <strong>المبيعات:</strong> غير متاحة بحساب المستخدم الحالي في Dream (كل كيانات المبيعات/العملاء محظورة) — لا يوجد إجمالي مبيعات في هذا الداشبورد ولم يُخترع أي رقم.<br>'
     + '5) <strong>السنوات قبل 2026:</strong> ملف Drive لا يحوي تفاصيل شهرية قبل 2026 — السنوات السابقة ممثَّلة بالأرصدة الافتتاحية (50 موردًا بتاريخ 2025-12-31) فقط.';
   document.getElementById("sumCards").innerHTML =
     '<div class="cards">'
@@ -295,7 +338,7 @@ function renderSummary() {
     + '<div class="card"><div class="num">' + fmt0(g.otherEgp) + '</div><div class="label">تسويات أخرى GL/DIS (جنيه) — 1,167 سطر</div></div>'
     + '<div class="card"><div class="num">' + fmt0(g.closingEgp) + '</div><div class="label">أرصدة ختامية (جنيه)</div></div>'
     + '</div>'
-    + '<p class="muted">عدد سطور Drive: 6,756 (2026: 6,704 + 2025: 52). عدد سطور الفواتير في Dream: 121 (سحب كامل). عدد سطور المدفوعات في Dream: 2,598 (مقروء منها 500 فقط حتى الآن).</p>';
+    + '<p class="muted">عدد سطور Drive: 6,756 (2026: 6,704 + 2025: 52). عدد سطور الفواتير في Dream: 121 (سحب كامل — سطور Veninv فقط). السطور المفوترة في أوامر الشراء 14,614 سطرًا مفصولة بالعملة بالكامل: جنيه 1,304,158,321.11 (12,207) / دولار 10,002,111.84 (2,403) / يورو 158,063.92 (4). عدد سطور المدفوعات في Dream: 2,598 (مقروءة كلها).</p>';
   document.getElementById("foot").textContent =
     'المصادر: Dream OData (شركة DREM) — سحب الفواتير الكامل 2026-12-10؛ ملف Drive «حركات الموردين.xlsx» — آخر تحديث 2026-12-10 16:33، نطاق التواريخ 2025-12-01 إلى 2026-12-09. كشف الحساب من Drive الكامل مع التحقق من Dream حيثما توفر. لا توجد مبيعات هنا — حساب المستخدم محظور من كيانات المبيعات.';
 }
