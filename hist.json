@@ -2,29 +2,29 @@
  "source": {
   "file": "حركات الموردين.xlsx",
   "location": "Google Drive",
-  "lastUpdate": "2026-12-10 16:33",
+  "lastUpdate": "2026-12-10 23:03",
   "lastUpdateSource": "ورقة «آخر تحديث» داخل الملف + تاريخ تعديل الملف في Drive",
-  "note": "الملف يتحدث من AX مرتين في اليوم. النسخة المستعملة هنا: 6,756 سطر حركة، 572,281 بايت."
+  "note": "الملف يتحدث من AX مرتين في اليوم. النسخة المستعملة هنا: 6,810 سطر حركة، 576,407 بايت. تحديث 2026-12-10 23:03 أضاف 54 سطرًا (7 APPOC لموردين، 45 Vendpay-00000739 لـ VEN000078، 2 GL)."
  },
  "sheets": [
   "حركات الموردين",
   "أرقام وأسماء الموردين",
   "آخر تحديث"
  ],
- "rowsTotal": 6756,
+ "rowsTotal": 6810,
  "dateRange": {
   "min": "2025-12-01",
   "max": "2026-12-09"
  },
  "yearsNote": "الملف يغطي 2026 كاملًا (6,704 سطور) + 2025 (52 سطرًا فقط: 50 سطر رصيد افتتاحي OB بتاريخ 2025-12-31 + سطران لمورد VEN000018 بتاريخ 2025-12-01 صافيهم صفر). لا توجد في الملف تفاصيل شهرية لسنوات قبل 2026 — السنوات السابقة ممثَّلة بالأرصدة الافتتاحية فقط، وهذا مذكور صراحة في التبويبات.",
  "voucherCounts": {
-  "APPOC": 3142,
-  "Vendpay": 1418,
-  "Vcheck": 1136,
-  "GL": 753,
+  "APPOC": 3149,
   "APCHV": 132,
-  "Veninv": 121,
+  "Vendpay": 1463,
   "OB": 50,
+  "GL": 755,
+  "Veninv": 121,
+  "Vcheck": 1136,
   "DIS": 4
  },
  "rules": {
@@ -542,18 +542,18 @@
    "openingEgp": 20697829.28,
    "openingCurrency": "EGP",
    "openingDate": "2025-12-31",
-   "purchasesNative": 87745273.0,
-   "purchasesEgp": 87745273.0,
-   "purchasesRows": 147,
+   "purchasesNative": 89257273.0,
+   "purchasesEgp": 89257273.0,
+   "purchasesRows": 149,
    "paymentsNative": 112862649.0,
    "paymentsEgp": 112862649.0,
    "paymentsRows": 332,
    "otherNative": 0.0,
    "otherEgp": 0.0,
    "otherRows": 0,
-   "totalRows": 480,
-   "closingNative": 45815205.28,
-   "closingEgp": 45815205.28
+   "totalRows": 482,
+   "closingNative": 44303205.28,
+   "closingEgp": 44303205.28
   },
   {
    "vendor": "VEN000010",
@@ -605,11 +605,11 @@
    "openingEgp": 70042879.18,
    "openingCurrency": "EGP",
    "openingDate": "2025-12-31",
-   "purchasesNative": 678489661.75,
-   "purchasesEgp": 678489661.75,
+   "purchasesNative": 678489661.7499995,
+   "purchasesEgp": 678489661.7499995,
    "purchasesRows": 1299,
-   "paymentsNative": 616155053.19,
-   "paymentsEgp": 616155053.19,
+   "paymentsNative": 616155053.1899999,
+   "paymentsEgp": 616155053.1899999,
    "paymentsRows": 71,
    "otherNative": -0.35,
    "otherEgp": -0.35,
@@ -632,8 +632,8 @@
    "paymentsNative": 99000.0,
    "paymentsEgp": 99000.0,
    "paymentsRows": 1,
-   "otherNative": 2877921.13,
-   "otherEgp": 2877921.13,
+   "otherNative": 2877921.1300000004,
+   "otherEgp": 2877921.1300000004,
    "otherRows": 5,
    "totalRows": 7,
    "closingNative": 13677031.49,
@@ -753,7 +753,7 @@
    "openingCurrency": "USD",
    "openingDate": "2025-12-31",
    "purchasesNative": 453329.26,
-   "purchasesEgp": 22994549.26,
+   "purchasesEgp": 22994549.259999998,
    "purchasesRows": 7,
    "paymentsNative": 450000.0,
    "paymentsEgp": 23345000.0,
@@ -794,8 +794,8 @@
    "openingEgp": 0.0,
    "openingCurrency": null,
    "openingDate": null,
-   "purchasesNative": 48931297.9,
-   "purchasesEgp": 48931297.9,
+   "purchasesNative": 48931297.89999999,
+   "purchasesEgp": 48931297.89999999,
    "purchasesRows": 294,
    "paymentsNative": 45281626.5,
    "paymentsEgp": 45281626.5,
@@ -816,7 +816,7 @@
    "openingCurrency": "USD",
    "openingDate": "2025-12-31",
    "purchasesNative": 2228420.8,
-   "purchasesEgp": 113908965.57,
+   "purchasesEgp": 113908965.57000001,
    "purchasesRows": 9,
    "paymentsNative": 1849000.0,
    "paymentsEgp": 97159871.8,
@@ -863,7 +863,7 @@
    "paymentsNative": 69600.0,
    "paymentsEgp": 3619200.0,
    "paymentsRows": 2,
-   "otherNative": 187318.82,
+   "otherNative": 187318.8200000003,
    "otherEgp": 9354458.08,
    "otherRows": 10,
    "totalRows": 14,
@@ -899,8 +899,8 @@
    "openingEgp": -587502.75,
    "openingCurrency": "EGP",
    "openingDate": "2025-12-31",
-   "purchasesNative": 26007792.25,
-   "purchasesEgp": 26007792.25,
+   "purchasesNative": 26007792.249999996,
+   "purchasesEgp": 26007792.249999996,
    "purchasesRows": 69,
    "paymentsNative": 26138236.0,
    "paymentsEgp": 26138236.0,
@@ -983,8 +983,8 @@
    "openingEgp": -7303251.92,
    "openingCurrency": "EGP",
    "openingDate": "2025-12-31",
-   "purchasesNative": -335829.69,
-   "purchasesEgp": -335829.69,
+   "purchasesNative": -335829.69000000006,
+   "purchasesEgp": -335829.69000000006,
    "purchasesRows": 6,
    "paymentsNative": 0.0,
    "paymentsEgp": 0.0,
@@ -1067,18 +1067,18 @@
    "openingEgp": -181590.0,
    "openingCurrency": "EGP",
    "openingDate": "2025-12-31",
-   "purchasesNative": 123488803.5,
-   "purchasesEgp": 123488803.5,
-   "purchasesRows": 569,
-   "paymentsNative": 93868999.99,
-   "paymentsEgp": 93868999.99,
+   "purchasesNative": 124441587.5,
+   "purchasesEgp": 124441587.5,
+   "purchasesRows": 574,
+   "paymentsNative": 93868999.99000001,
+   "paymentsEgp": 93868999.99000001,
    "paymentsRows": 42,
    "otherNative": 0.0,
    "otherEgp": 0.0,
    "otherRows": 0,
-   "totalRows": 612,
-   "closingNative": -29801393.51,
-   "closingEgp": -29801393.51
+   "totalRows": 617,
+   "closingNative": -30754177.51,
+   "closingEgp": -30754177.51
   },
   {
    "vendor": "VEN000046",
@@ -1115,7 +1115,7 @@
    "paymentsNative": 0.0,
    "paymentsEgp": 0.0,
    "paymentsRows": 0,
-   "otherNative": -3104.23,
+   "otherNative": -3104.2299999999996,
    "otherEgp": -22678.75,
    "otherRows": 3,
    "totalRows": 5,
@@ -1137,7 +1137,7 @@
    "paymentsEgp": 14540612.5,
    "paymentsRows": 3,
    "otherNative": 816358.42,
-   "otherEgp": 42262516.34,
+   "otherEgp": 42262516.339999996,
    "otherRows": 31,
    "totalRows": 42,
    "closingNative": 611376.96,
@@ -1298,7 +1298,7 @@
    "openingEgp": 4079228.25,
    "openingCurrency": "USD",
    "openingDate": "2025-12-31",
-   "purchasesNative": 225542.64,
+   "purchasesNative": 225542.63999999998,
    "purchasesEgp": 11789073.3,
    "purchasesRows": 4,
    "paymentsNative": 43098.0,
@@ -1319,8 +1319,8 @@
    "openingEgp": 10815720.0,
    "openingCurrency": "USD",
    "openingDate": "2025-12-31",
-   "purchasesNative": 1168531.65,
-   "purchasesEgp": 59742821.33,
+   "purchasesNative": 1168531.6500000001,
+   "purchasesEgp": 59742821.330000006,
    "purchasesRows": 7,
    "paymentsNative": 430000.0,
    "paymentsEgp": 22506112.5,
@@ -1346,8 +1346,8 @@
    "paymentsNative": 859716.42,
    "paymentsEgp": 859716.42,
    "paymentsRows": 60,
-   "otherNative": -791306.42,
-   "otherEgp": -791306.42,
+   "otherNative": -791306.4199999997,
+   "otherEgp": -791306.4199999997,
    "otherRows": 715,
    "totalRows": 776,
    "closingNative": 0.0,
@@ -1404,7 +1404,7 @@
    "openingCurrency": "USD",
    "openingDate": "2025-12-31",
    "purchasesNative": 386108.01,
-   "purchasesEgp": 20181889.76,
+   "purchasesEgp": 20181889.759999998,
    "purchasesRows": 7,
    "paymentsNative": 211400.0,
    "paymentsEgp": 10534800.0,
@@ -1530,13 +1530,13 @@
    "openingCurrency": "USD",
    "openingDate": "2025-12-31",
    "purchasesNative": 102788.12,
-   "purchasesEgp": 5371758.8,
+   "purchasesEgp": 5371758.800000001,
    "purchasesRows": 7,
    "paymentsNative": 100000.0,
    "paymentsEgp": 5565000.0,
    "paymentsRows": 1,
-   "otherNative": -120983.74,
-   "otherEgp": 89804.64,
+   "otherNative": -120983.73999999999,
+   "otherEgp": 89804.6399999999,
    "otherRows": 13,
    "totalRows": 22,
    "closingNative": -113771.86,
@@ -1640,12 +1640,12 @@
    "paymentsNative": 1034664.26,
    "paymentsEgp": 1034664.26,
    "paymentsRows": 6,
-   "otherNative": -638896.45,
-   "otherEgp": -638896.45,
-   "otherRows": 222,
-   "totalRows": 228,
-   "closingNative": 395767.81,
-   "closingEgp": 395767.81
+   "otherNative": -766887.7399999996,
+   "otherEgp": -766887.7399999996,
+   "otherRows": 269,
+   "totalRows": 275,
+   "closingNative": 267776.52,
+   "closingEgp": 267776.52
   },
   {
    "vendor": "VEN000126",
@@ -1698,7 +1698,7 @@
    "vendor": "VEN000006",
    "month": "2026-04",
    "currency": "EGP",
-   "rows": 8,
+   "rows": 11,
    "native": 4959670.0,
    "egp": 4959670.0
   },
@@ -1762,7 +1762,7 @@
    "vendor": "VEN000009",
    "month": "2026-01",
    "currency": "EGP",
-   "rows": 11,
+   "rows": 12,
    "native": 7718150.0,
    "egp": 7718150.0
   },
@@ -1770,7 +1770,7 @@
    "vendor": "VEN000009",
    "month": "2026-02",
    "currency": "EGP",
-   "rows": 8,
+   "rows": 12,
    "native": 4221600.0,
    "egp": 4221600.0
   },
@@ -1786,7 +1786,7 @@
    "vendor": "VEN000009",
    "month": "2026-04",
    "currency": "EGP",
-   "rows": 4,
+   "rows": 6,
    "native": 1463700.0,
    "egp": 1463700.0
   },
@@ -1794,7 +1794,7 @@
    "vendor": "VEN000009",
    "month": "2026-05",
    "currency": "EGP",
-   "rows": 23,
+   "rows": 27,
    "native": 14391753.0,
    "egp": 14391753.0
   },
@@ -1810,7 +1810,7 @@
    "vendor": "VEN000009",
    "month": "2026-07",
    "currency": "EGP",
-   "rows": 11,
+   "rows": 12,
    "native": 7175280.0,
    "egp": 7175280.0
   },
@@ -1834,7 +1834,7 @@
    "vendor": "VEN000009",
    "month": "2026-10",
    "currency": "EGP",
-   "rows": 2,
+   "rows": 3,
    "native": 1881520.0,
    "egp": 1881520.0
   },
@@ -1842,7 +1842,7 @@
    "vendor": "VEN000009",
    "month": "2026-11",
    "currency": "EGP",
-   "rows": 22,
+   "rows": 24,
    "native": 15860870.0,
    "egp": 15860870.0
   },
@@ -1850,9 +1850,9 @@
    "vendor": "VEN000009",
    "month": "2026-12",
    "currency": "EGP",
-   "rows": 7,
-   "native": 5106000.0,
-   "egp": 5106000.0
+   "rows": 9,
+   "native": 6618000.0,
+   "egp": 6618000.0
   },
   {
    "vendor": "VEN000010",
@@ -1890,7 +1890,7 @@
    "vendor": "VEN000010",
    "month": "2026-05",
    "currency": "EGP",
-   "rows": 27,
+   "rows": 29,
    "native": 12922089.0,
    "egp": 12922089.0
   },
@@ -1906,7 +1906,7 @@
    "vendor": "VEN000010",
    "month": "2026-07",
    "currency": "EGP",
-   "rows": 8,
+   "rows": 9,
    "native": 2204391.0,
    "egp": 2204391.0
   },
@@ -1914,7 +1914,7 @@
    "vendor": "VEN000010",
    "month": "2026-08",
    "currency": "EGP",
-   "rows": 25,
+   "rows": 27,
    "native": 12510547.75,
    "egp": 12510547.75
   },
@@ -1930,7 +1930,7 @@
    "vendor": "VEN000010",
    "month": "2026-10",
    "currency": "EGP",
-   "rows": 32,
+   "rows": 36,
    "native": 16566111.6,
    "egp": 16566111.6
   },
@@ -1962,7 +1962,7 @@
    "vendor": "VEN000012",
    "month": "2026-07",
    "currency": "EGP",
-   "rows": 2,
+   "rows": 3,
    "native": 1173480.0,
    "egp": 1173480.0
   },
@@ -1970,7 +1970,7 @@
    "vendor": "VEN000012",
    "month": "2026-09",
    "currency": "EGP",
-   "rows": 2,
+   "rows": 3,
    "native": 1189455.0,
    "egp": 1189455.0
   },
@@ -1978,7 +1978,7 @@
    "vendor": "VEN000014",
    "month": "2026-01",
    "currency": "EGP",
-   "rows": 136,
+   "rows": 140,
    "native": 67346810.25,
    "egp": 67346810.25
   },
@@ -1994,7 +1994,7 @@
    "vendor": "VEN000014",
    "month": "2026-03",
    "currency": "EGP",
-   "rows": 151,
+   "rows": 153,
    "native": 73977083.54,
    "egp": 73977083.54
   },
@@ -2002,7 +2002,7 @@
    "vendor": "VEN000014",
    "month": "2026-04",
    "currency": "EGP",
-   "rows": 170,
+   "rows": 172,
    "native": 88877179.93,
    "egp": 88877179.93
   },
@@ -2010,7 +2010,7 @@
    "vendor": "VEN000014",
    "month": "2026-05",
    "currency": "EGP",
-   "rows": 134,
+   "rows": 135,
    "native": 69583137.9,
    "egp": 69583137.9
   },
@@ -2018,7 +2018,7 @@
    "vendor": "VEN000014",
    "month": "2026-06",
    "currency": "EGP",
-   "rows": 113,
+   "rows": 115,
    "native": 63809013.64,
    "egp": 63809013.64
   },
@@ -2034,7 +2034,7 @@
    "vendor": "VEN000014",
    "month": "2026-08",
    "currency": "EGP",
-   "rows": 64,
+   "rows": 66,
    "native": 37176688.78,
    "egp": 37176688.78
   },
@@ -2050,7 +2050,7 @@
    "vendor": "VEN000014",
    "month": "2026-10",
    "currency": "EGP",
-   "rows": 127,
+   "rows": 128,
    "native": 78237262.6,
    "egp": 78237262.6
   },
@@ -2074,7 +2074,7 @@
    "vendor": "VEN000018",
    "month": "2025-12",
    "currency": "EGP",
-   "rows": 1,
+   "rows": 2,
    "native": 0.0,
    "egp": 0.0
   },
@@ -2114,7 +2114,7 @@
    "vendor": "VEN000018",
    "month": "2026-05",
    "currency": "EGP",
-   "rows": 27,
+   "rows": 28,
    "native": 1713712.0,
    "egp": 1713712.0
   },
@@ -2170,7 +2170,7 @@
    "vendor": "VEN000019",
    "month": "2026-01",
    "currency": "EGP",
-   "rows": 2,
+   "rows": 4,
    "native": 523370.0,
    "egp": 523370.0
   },
@@ -2178,7 +2178,7 @@
    "vendor": "VEN000019",
    "month": "2026-05",
    "currency": "EGP",
-   "rows": 2,
+   "rows": 3,
    "native": 140.0,
    "egp": 140.0
   },
@@ -2186,7 +2186,7 @@
    "vendor": "VEN000019",
    "month": "2026-06",
    "currency": "EGP",
-   "rows": 1,
+   "rows": 3,
    "native": -385045.0,
    "egp": -385045.0
   },
@@ -2194,7 +2194,7 @@
    "vendor": "VEN000019",
    "month": "2026-07",
    "currency": "EGP",
-   "rows": 0,
+   "rows": 1,
    "native": -56480.0,
    "egp": -56480.0
   },
@@ -2202,7 +2202,7 @@
    "vendor": "VEN000019",
    "month": "2026-08",
    "currency": "EGP",
-   "rows": 0,
+   "rows": 3,
    "native": -639460.0,
    "egp": -639460.0
   },
@@ -2210,7 +2210,7 @@
    "vendor": "VEN000020",
    "month": "2026-01",
    "currency": "EGP",
-   "rows": 1,
+   "rows": 5,
    "native": -202758.64,
    "egp": -202758.64
   },
@@ -2218,7 +2218,7 @@
    "vendor": "VEN000020",
    "month": "2026-02",
    "currency": "EGP",
-   "rows": 0,
+   "rows": 1,
    "native": -42676.76,
    "egp": -42676.76
   },
@@ -2226,7 +2226,7 @@
    "vendor": "VEN000020",
    "month": "2026-03",
    "currency": "EGP",
-   "rows": 0,
+   "rows": 1,
    "native": -45470.44,
    "egp": -45470.44
   },
@@ -2234,7 +2234,7 @@
    "vendor": "VEN000020",
    "month": "2026-04",
    "currency": "EGP",
-   "rows": 0,
+   "rows": 2,
    "native": -52741.42,
    "egp": -52741.42
   },
@@ -2242,7 +2242,7 @@
    "vendor": "VEN000020",
    "month": "2026-05",
    "currency": "EGP",
-   "rows": 1,
+   "rows": 4,
    "native": -54935.35,
    "egp": -54935.35
   },
@@ -2250,7 +2250,7 @@
    "vendor": "VEN000020",
    "month": "2026-06",
    "currency": "EGP",
-   "rows": 1,
+   "rows": 2,
    "native": 5542.8,
    "egp": 5542.8
   },
@@ -2266,7 +2266,7 @@
    "vendor": "VEN000020",
    "month": "2026-08",
    "currency": "EGP",
-   "rows": 0,
+   "rows": 2,
    "native": -164424.72,
    "egp": -164424.72
   },
@@ -2274,7 +2274,7 @@
    "vendor": "VEN000020",
    "month": "2026-09",
    "currency": "EGP",
-   "rows": 0,
+   "rows": 1,
    "native": -46324.07,
    "egp": -46324.07
   },
@@ -2282,7 +2282,7 @@
    "vendor": "VEN000020",
    "month": "2026-10",
    "currency": "EGP",
-   "rows": 1,
+   "rows": 3,
    "native": -134373.03,
    "egp": -134373.03
   },
@@ -2290,7 +2290,7 @@
    "vendor": "VEN000020",
    "month": "2026-11",
    "currency": "EGP",
-   "rows": 1,
+   "rows": 2,
    "native": -27653.57,
    "egp": -27653.57
   },
@@ -2306,7 +2306,7 @@
    "vendor": "VEN000022",
    "month": "2026-02",
    "currency": "EGP",
-   "rows": 7,
+   "rows": 11,
    "native": 8198860.0,
    "egp": 8198860.0
   },
@@ -2314,7 +2314,7 @@
    "vendor": "VEN000022",
    "month": "2026-03",
    "currency": "EGP",
-   "rows": 2,
+   "rows": 3,
    "native": -80630.0,
    "egp": -80630.0
   },
@@ -2322,7 +2322,7 @@
    "vendor": "VEN000022",
    "month": "2026-04",
    "currency": "EGP",
-   "rows": 4,
+   "rows": 5,
    "native": 1091833.0,
    "egp": 1091833.0
   },
@@ -2330,7 +2330,7 @@
    "vendor": "VEN000022",
    "month": "2026-06",
    "currency": "EGP",
-   "rows": 6,
+   "rows": 8,
    "native": 10579440.0,
    "egp": 10579440.0
   },
@@ -2338,7 +2338,7 @@
    "vendor": "VEN000022",
    "month": "2026-07",
    "currency": "EGP",
-   "rows": 5,
+   "rows": 6,
    "native": 7661431.0,
    "egp": 7661431.0
   },
@@ -2346,7 +2346,7 @@
    "vendor": "VEN000022",
    "month": "2026-08",
    "currency": "EGP",
-   "rows": 5,
+   "rows": 6,
    "native": 12951700.0,
    "egp": 12951700.0
   },
@@ -2354,7 +2354,7 @@
    "vendor": "VEN000022",
    "month": "2026-09",
    "currency": "EGP",
-   "rows": 5,
+   "rows": 7,
    "native": 12595300.0,
    "egp": 12595300.0
   },
@@ -2362,7 +2362,7 @@
    "vendor": "VEN000022",
    "month": "2026-10",
    "currency": "EGP",
-   "rows": 1,
+   "rows": 2,
    "native": 4206900.0,
    "egp": 4206900.0
   },
@@ -2378,7 +2378,7 @@
    "vendor": "VEN000023",
    "month": "2026-04",
    "currency": "EGP",
-   "rows": 1,
+   "rows": 3,
    "native": -199266.52,
    "egp": -199266.52
   },
@@ -2386,7 +2386,7 @@
    "vendor": "VEN000023",
    "month": "2026-06",
    "currency": "EGP",
-   "rows": 0,
+   "rows": 1,
    "native": -116420.12,
    "egp": -116420.12
   },
@@ -2394,7 +2394,7 @@
    "vendor": "VEN000023",
    "month": "2026-07",
    "currency": "EGP",
-   "rows": 0,
+   "rows": 2,
    "native": -180938.67,
    "egp": -180938.67
   },
@@ -2402,7 +2402,7 @@
    "vendor": "VEN000023",
    "month": "2026-08",
    "currency": "EGP",
-   "rows": 0,
+   "rows": 1,
    "native": -134665.76,
    "egp": -134665.76
   },
@@ -2410,7 +2410,7 @@
    "vendor": "VEN000023",
    "month": "2026-09",
    "currency": "EGP",
-   "rows": 0,
+   "rows": 3,
    "native": -312819.28,
    "egp": -312819.28
   },
@@ -2418,7 +2418,7 @@
    "vendor": "VEN000023",
    "month": "2026-10",
    "currency": "EGP",
-   "rows": 0,
+   "rows": 1,
    "native": -64722.59,
    "egp": -64722.59
   },
@@ -2490,7 +2490,7 @@
    "vendor": "VEN000026",
    "month": "2026-01",
    "currency": "EGP",
-   "rows": 25,
+   "rows": 27,
    "native": 5874211.1,
    "egp": 5874211.1
   },
@@ -2506,7 +2506,7 @@
    "vendor": "VEN000026",
    "month": "2026-03",
    "currency": "EGP",
-   "rows": 23,
+   "rows": 24,
    "native": 3022192.5,
    "egp": 3022192.5
   },
@@ -2514,7 +2514,7 @@
    "vendor": "VEN000026",
    "month": "2026-04",
    "currency": "EGP",
-   "rows": 15,
+   "rows": 16,
    "native": 3490548.8,
    "egp": 3490548.8
   },
@@ -2522,7 +2522,7 @@
    "vendor": "VEN000026",
    "month": "2026-05",
    "currency": "EGP",
-   "rows": 29,
+   "rows": 30,
    "native": 5157623.75,
    "egp": 5157623.75
   },
@@ -2530,7 +2530,7 @@
    "vendor": "VEN000026",
    "month": "2026-06",
    "currency": "EGP",
-   "rows": 38,
+   "rows": 40,
    "native": 5159498.75,
    "egp": 5159498.75
   },
@@ -2546,7 +2546,7 @@
    "vendor": "VEN000026",
    "month": "2026-08",
    "currency": "EGP",
-   "rows": 32,
+   "rows": 35,
    "native": 5145446.5,
    "egp": 5145446.5
   },
@@ -2554,7 +2554,7 @@
    "vendor": "VEN000026",
    "month": "2026-09",
    "currency": "EGP",
-   "rows": 40,
+   "rows": 41,
    "native": 5854093.0,
    "egp": 5854093.0
   },
@@ -2562,7 +2562,7 @@
    "vendor": "VEN000026",
    "month": "2026-10",
    "currency": "EGP",
-   "rows": 22,
+   "rows": 23,
    "native": 4236246.0,
    "egp": 4236246.0
   },
@@ -2658,7 +2658,7 @@
    "vendor": "VEN000031",
    "month": "2026-04",
    "currency": "EGP",
-   "rows": 5,
+   "rows": 7,
    "native": 5220396.0,
    "egp": 5220396.0
   },
@@ -2666,7 +2666,7 @@
    "vendor": "VEN000031",
    "month": "2026-05",
    "currency": "EGP",
-   "rows": 18,
+   "rows": 20,
    "native": 16377332.85,
    "egp": 16377332.85
   },
@@ -2714,7 +2714,7 @@
    "vendor": "VEN000032",
    "month": "2026-01",
    "currency": "EGP",
-   "rows": 7,
+   "rows": 9,
    "native": 1835008.45,
    "egp": 1835008.45
   },
@@ -2722,7 +2722,7 @@
    "vendor": "VEN000032",
    "month": "2026-02",
    "currency": "EGP",
-   "rows": 5,
+   "rows": 6,
    "native": 2056763.4,
    "egp": 2056763.4
   },
@@ -2746,7 +2746,7 @@
    "vendor": "VEN000032",
    "month": "2026-05",
    "currency": "EGP",
-   "rows": 5,
+   "rows": 6,
    "native": 1882036.0,
    "egp": 1882036.0
   },
@@ -2762,7 +2762,7 @@
    "vendor": "VEN000032",
    "month": "2026-07",
    "currency": "EGP",
-   "rows": 8,
+   "rows": 9,
    "native": 3265103.4,
    "egp": 3265103.4
   },
@@ -2770,7 +2770,7 @@
    "vendor": "VEN000032",
    "month": "2026-08",
    "currency": "EGP",
-   "rows": 8,
+   "rows": 9,
    "native": 3881607.0,
    "egp": 3881607.0
   },
@@ -2786,7 +2786,7 @@
    "vendor": "VEN000032",
    "month": "2026-10",
    "currency": "EGP",
-   "rows": 6,
+   "rows": 7,
    "native": 2674095.0,
    "egp": 2674095.0
   },
@@ -2802,7 +2802,7 @@
    "vendor": "VEN000036",
    "month": "2026-02",
    "currency": "EGP",
-   "rows": 3,
+   "rows": 4,
    "native": 347660.0,
    "egp": 347660.0
   },
@@ -2818,7 +2818,7 @@
    "vendor": "VEN000036",
    "month": "2026-05",
    "currency": "EGP",
-   "rows": 3,
+   "rows": 4,
    "native": 509280.0,
    "egp": 509280.0
   },
@@ -2842,7 +2842,7 @@
    "vendor": "VEN000036",
    "month": "2026-08",
    "currency": "EGP",
-   "rows": 4,
+   "rows": 5,
    "native": 507050.0,
    "egp": 507050.0
   },
@@ -2866,7 +2866,7 @@
    "vendor": "VEN000038",
    "month": "2026-01",
    "currency": "EGP",
-   "rows": 1,
+   "rows": 5,
    "native": -305829.69,
    "egp": -305829.69
   },
@@ -2874,7 +2874,7 @@
    "vendor": "VEN000038",
    "month": "2026-07",
    "currency": "EGP",
-   "rows": 0,
+   "rows": 1,
    "native": -30000.0,
    "egp": -30000.0
   },
@@ -2898,7 +2898,7 @@
    "vendor": "VEN000045",
    "month": "2026-01",
    "currency": "EGP",
-   "rows": 19,
+   "rows": 21,
    "native": 3127540.0,
    "egp": 3127540.0
   },
@@ -2906,7 +2906,7 @@
    "vendor": "VEN000045",
    "month": "2026-02",
    "currency": "EGP",
-   "rows": 25,
+   "rows": 26,
    "native": 5189380.0,
    "egp": 5189380.0
   },
@@ -2922,7 +2922,7 @@
    "vendor": "VEN000045",
    "month": "2026-04",
    "currency": "EGP",
-   "rows": 39,
+   "rows": 40,
    "native": 6365196.0,
    "egp": 6365196.0
   },
@@ -2930,7 +2930,7 @@
    "vendor": "VEN000045",
    "month": "2026-05",
    "currency": "EGP",
-   "rows": 25,
+   "rows": 26,
    "native": 5705404.0,
    "egp": 5705404.0
   },
@@ -2946,7 +2946,7 @@
    "vendor": "VEN000045",
    "month": "2026-07",
    "currency": "EGP",
-   "rows": 42,
+   "rows": 43,
    "native": 8612008.0,
    "egp": 8612008.0
   },
@@ -2954,7 +2954,7 @@
    "vendor": "VEN000045",
    "month": "2026-08",
    "currency": "EGP",
-   "rows": 88,
+   "rows": 90,
    "native": 23215786.0,
    "egp": 23215786.0
   },
@@ -2962,7 +2962,7 @@
    "vendor": "VEN000045",
    "month": "2026-09",
    "currency": "EGP",
-   "rows": 77,
+   "rows": 85,
    "native": 14897666.5,
    "egp": 14897666.5
   },
@@ -2978,7 +2978,7 @@
    "vendor": "VEN000045",
    "month": "2026-11",
    "currency": "EGP",
-   "rows": 83,
+   "rows": 84,
    "native": 23052663.0,
    "egp": 23052663.0
   },
@@ -2986,15 +2986,15 @@
    "vendor": "VEN000045",
    "month": "2026-12",
    "currency": "EGP",
-   "rows": 8,
-   "native": 1797724.0,
-   "egp": 1797724.0
+   "rows": 13,
+   "native": 2750508.0,
+   "egp": 2750508.0
   },
   {
    "vendor": "VEN000046",
    "month": "2026-01",
    "currency": "USD",
-   "rows": 0,
+   "rows": 1,
    "native": -10000.0,
    "egp": -500000.0
   },
@@ -3002,7 +3002,7 @@
    "vendor": "VEN000046",
    "month": "2026-02",
    "currency": "USD",
-   "rows": 0,
+   "rows": 1,
    "native": -10000.0,
    "egp": -500000.0
   },
@@ -3082,7 +3082,7 @@
    "vendor": "VEN000048",
    "month": "2026-12",
    "currency": "USD",
-   "rows": 0,
+   "rows": 1,
    "native": 0.0,
    "egp": 0.0
   },
@@ -3138,7 +3138,7 @@
    "vendor": "VEN000050",
    "month": "2026-02",
    "currency": "EGP",
-   "rows": 4,
+   "rows": 6,
    "native": 315000.0,
    "egp": 315000.0
   },
@@ -3178,7 +3178,7 @@
    "vendor": "VEN000050",
    "month": "2026-07",
    "currency": "EGP",
-   "rows": 7,
+   "rows": 8,
    "native": 2772770.0,
    "egp": 2772770.0
   },
@@ -3226,7 +3226,7 @@
    "vendor": "VEN000051",
    "month": "2026-01",
    "currency": "USD",
-   "rows": 1,
+   "rows": 2,
    "native": 148911.0,
    "egp": 7153119.1
   },
@@ -3234,7 +3234,7 @@
    "vendor": "VEN000051",
    "month": "2026-02",
    "currency": "USD",
-   "rows": 1,
+   "rows": 2,
    "native": 316833.0,
    "egp": 15389233.73
   },
@@ -3306,7 +3306,7 @@
    "vendor": "VEN000053",
    "month": "2026-08",
    "currency": "EGP",
-   "rows": 5,
+   "rows": 6,
    "native": 4632050.0,
    "egp": 4632050.0
   },
@@ -3602,7 +3602,7 @@
    "vendor": "VEN000073",
    "month": "2026-04",
    "currency": "USD",
-   "rows": 2,
+   "rows": 3,
    "native": 17039.2,
    "egp": 816099.74
   },
@@ -3706,7 +3706,7 @@
    "vendor": "VEN000126",
    "month": "2026-11",
    "currency": "EGP",
-   "rows": 3,
+   "rows": 4,
    "native": 473760.0,
    "egp": 473760.0
   }
@@ -3732,7 +3732,7 @@
    "vendor": "VEN000006",
    "month": "2026-06",
    "currency": "EGP",
-   "rows": 37,
+   "rows": 45,
    "native": 9532418.0,
    "egp": 9532418.0
   },
@@ -3748,7 +3748,7 @@
    "vendor": "VEN000006",
    "month": "2026-08",
    "currency": "EGP",
-   "rows": 16,
+   "rows": 17,
    "native": 2847000.0,
    "egp": 2847000.0
   },
@@ -3772,7 +3772,7 @@
    "vendor": "VEN000006",
    "month": "2026-11",
    "currency": "EGP",
-   "rows": 30,
+   "rows": 31,
    "native": 4879290.0,
    "egp": 4879290.0
   },
@@ -3780,7 +3780,7 @@
    "vendor": "VEN000009",
    "month": "2026-01",
    "currency": "EGP",
-   "rows": 37,
+   "rows": 41,
    "native": 8585650.0,
    "egp": 8585650.0
   },
@@ -3788,7 +3788,7 @@
    "vendor": "VEN000009",
    "month": "2026-03",
    "currency": "EGP",
-   "rows": 24,
+   "rows": 28,
    "native": 13230865.0,
    "egp": 13230865.0
   },
@@ -3812,7 +3812,7 @@
    "vendor": "VEN000009",
    "month": "2026-06",
    "currency": "EGP",
-   "rows": 20,
+   "rows": 21,
    "native": 10071020.0,
    "egp": 10071020.0
   },
@@ -3820,7 +3820,7 @@
    "vendor": "VEN000009",
    "month": "2026-07",
    "currency": "EGP",
-   "rows": 48,
+   "rows": 53,
    "native": 34805968.0,
    "egp": 34805968.0
   },
@@ -3828,7 +3828,7 @@
    "vendor": "VEN000009",
    "month": "2026-08",
    "currency": "EGP",
-   "rows": 18,
+   "rows": 22,
    "native": 4020000.0,
    "egp": 4020000.0
   },
@@ -3844,7 +3844,7 @@
    "vendor": "VEN000009",
    "month": "2026-10",
    "currency": "EGP",
-   "rows": 58,
+   "rows": 75,
    "native": 18087750.0,
    "egp": 18087750.0
   },
@@ -4156,7 +4156,7 @@
    "vendor": "VEN000019",
    "month": "2026-02",
    "currency": "EGP",
-   "rows": 48,
+   "rows": 72,
    "native": 7672330.0,
    "egp": 7672330.0
   },
@@ -4164,7 +4164,7 @@
    "vendor": "VEN000022",
    "month": "2026-02",
    "currency": "EGP",
-   "rows": 44,
+   "rows": 53,
    "native": 5218155.0,
    "egp": 5218155.0
   },
@@ -4172,7 +4172,7 @@
    "vendor": "VEN000022",
    "month": "2026-04",
    "currency": "EGP",
-   "rows": 0,
+   "rows": 5,
    "native": -780000.0,
    "egp": -780000.0
   },
@@ -4204,7 +4204,7 @@
    "vendor": "VEN000022",
    "month": "2026-11",
    "currency": "EGP",
-   "rows": 0,
+   "rows": 1,
    "native": -235000.0,
    "egp": -235000.0
   },
@@ -4484,7 +4484,7 @@
    "vendor": "VEN000031",
    "month": "2026-06",
    "currency": "EGP",
-   "rows": 20,
+   "rows": 22,
    "native": 12175860.0,
    "egp": 12175860.0
   },
@@ -4492,7 +4492,7 @@
    "vendor": "VEN000031",
    "month": "2026-07",
    "currency": "EGP",
-   "rows": 33,
+   "rows": 36,
    "native": 12601093.0,
    "egp": 12601093.0
   },
@@ -4500,7 +4500,7 @@
    "vendor": "VEN000032",
    "month": "2026-01",
    "currency": "EGP",
-   "rows": 18,
+   "rows": 19,
    "native": 3055000.0,
    "egp": 3055000.0
   },
@@ -4524,7 +4524,7 @@
    "vendor": "VEN000032",
    "month": "2026-04",
    "currency": "EGP",
-   "rows": 0,
+   "rows": 3,
    "native": -995430.0,
    "egp": -995430.0
   },
@@ -4540,7 +4540,7 @@
    "vendor": "VEN000032",
    "month": "2026-06",
    "currency": "EGP",
-   "rows": 18,
+   "rows": 19,
    "native": 2924900.0,
    "egp": 2924900.0
   },
@@ -4572,7 +4572,7 @@
    "vendor": "VEN000032",
    "month": "2026-11",
    "currency": "EGP",
-   "rows": 18,
+   "rows": 22,
    "native": 2114600.0,
    "egp": 2114600.0
   },
@@ -4876,7 +4876,7 @@
    "vendor": "VEN000050",
    "month": "2026-05",
    "currency": "EGP",
-   "rows": 11,
+   "rows": 13,
    "native": 2980264.0,
    "egp": 2980264.0
   },
@@ -4884,7 +4884,7 @@
    "vendor": "VEN000050",
    "month": "2026-07",
    "currency": "EGP",
-   "rows": 39,
+   "rows": 42,
    "native": 4694390.0,
    "egp": 4694390.0
   },
@@ -4892,7 +4892,7 @@
    "vendor": "VEN000050",
    "month": "2026-09",
    "currency": "EGP",
-   "rows": 0,
+   "rows": 5,
    "native": -731800.0,
    "egp": -731800.0
   },
@@ -5004,7 +5004,7 @@
    "vendor": "VEN000053",
    "month": "2026-11",
    "currency": "EGP",
-   "rows": 4,
+   "rows": 5,
    "native": 3877000.0,
    "egp": 3877000.0
   },
@@ -5404,15 +5404,15 @@
  "grandTotals": {
   "openingNative": 119007884.68,
   "openingEgp": 255767039.22,
-  "purchasesNative": 1326336953.18,
-  "purchasesEgp": 1836459798.12,
-  "purchasesRows": 3395,
+  "purchasesNative": 1328801737.18,
+  "purchasesEgp": 1838924582.12,
+  "purchasesRows": 3402,
   "paymentsNative": 1267198008.45,
   "paymentsEgp": 1636107899.42,
   "paymentsRows": 2144,
-  "otherNative": 14398311.7,
-  "otherEgp": 183369475.8,
-  "closingNative": 74267251.65,
-  "closingEgp": 238784616.32
+  "otherNative": 14270320.41,
+  "otherEgp": 183241484.51,
+  "closingNative": 71674476.36,
+  "closingEgp": 236191841.03
  }
 }

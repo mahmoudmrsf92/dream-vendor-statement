@@ -1,11 +1,11 @@
 {
  "generatedAt": "2026-12-10",
- "generatedAtCairo": "2026-12-10 ~22:50",
+ "generatedAtCairo": "2026-12-10 ~23:15",
  "company": "DREM",
  "companyName": "Dream",
  "source": "Dynamics 365 OData API — https://dream.operations.dynamics.com/data/ (قراءة فقط، من جلسة المتصفح)",
  "cutoffDream": "2026-12-10 (السحب الكامل للفواتير 19:59–20:03 بتوقيت القاهرة)",
- "cutoffDrive": "2026-12-10 16:33 بتوقيت القاهرة (ملف حركات الموردين.xlsx — ورقة «آخر تحديث» وتاريخ تعديل الملف)",
+ "cutoffDrive": "2026-12-10 23:03 بتوقيت القاهرة (ملف حركات الموردين.xlsx — ورقة «آخر تحديث» وتاريخ تعديل الملف)",
  "counts": {
   "purchaseOrderHeaders": 3322,
   "purchaseOrderLines": 14868,
@@ -1805,10 +1805,10 @@
     "dreamCredit": 476348.14,
     "driveNegativeAbs": 348873.52,
     "dreamNet": 558316.12,
-    "driveNet": 685790.74,
-    "difference": -127474.62,
+    "driveNet": 557799.45,
+    "difference": 516.67,
     "match": true,
-    "note": "مطابق بقرار محمود (2026-12-10): سند Vendpay-00000739 دفعة ديسمبر صحيحة والشيت ناقصها. الدائن Dream 476,348.14 يشمل الدفعة (45 سطرًا، 127,991.29)؛ والرصيد الصحيح هو رصيد Dream 268,293.19 وليس رصيد Drive 395,767.81. لو اكتشف محمود غير كده هيبلّغ."
+    "note": "بعد تحديث Drive 23:03 ظهرت دفعة 739 في الشيت (45 سطرًا، 127,991.29) فباقي فرق سطر واحد فقط: Vendpay-00000742 (−516.67) في Drive بلا مقابل في Dream. الرصيد الصحيح لـ Drive الآن 267,776.52 مقابل Dream 268,293.19."
    },
    {
     "vendor": "VEN000126",
@@ -2016,8 +2016,8 @@
   "verdict": "not-fully-matched",
   "purchasesUsd": "15/17 vendors matched; open: VEN000046 (+20,000 USD), VEN000051 (+12,000 USD) — explained as Veninv journal USD debits",
   "purchasesEgp": "open — per-vendor EGP split not done yet; total diff -12,050,456.31 EGP",
-  "closingReview": "41 match (payments), 0 REVIEW, 16 no-dream-payments",
-  "paymentsMatched": "41/41 resolved: 40 matched exactly + VEN000078 confirmed by Mahmoud (Dec batch 739 genuine, Drive sheet missing it)"
+  "closingReview": "41 match (payments), 1 REVIEW (VEN000078 — one row 516.67), 16 no-dream-payments",
+  "paymentsMatched": "41/41 resolved; VEN000078 residual is now ONE row (Vendpay-00000742, -516.67 EGP) after the Drive 23:03 update brought in batch 739"
  },
  "sales": {
   "available": false,
@@ -2059,7 +2059,7 @@
   }
  ],
  "dreamPurchasesByCurrency": {
-  "note": "سطور أوامر الشراء المفوترة (14,614 سطرًا) مفصولة بالعملة من رأس الأمر — جنيه لوحده، دولار لوحده، يورو لوحده، بدون خلط أو تحويل",
+  "note": "سطور أوامر الشراء المفوترة (14,614 سطرًا) مفصولة بالعملة من رأس الأمر — جنيه لوحده، دولار لوحده، يورو لوحده، بدون خلط أو تحويل. مقارنة Drive بعد تحديث الشيت 23:03: فرق الجنيه اتسع من −12,050,456.31 إلى −14,515,240.31 بسبب 7 سطور APPOC جديدة مؤرخة 2026-12-07 (VEN000009: +1,512,000؛ VEN000045: +952,784) — استلامات بأثر رجعي.",
   "EGP": {
    "rows": 12207,
    "total": 1304158321.11
@@ -2078,9 +2078,9 @@
   },
   "driveComparison": {
    "EGP": {
-    "drive": 1316208777.42,
+    "drive": 1318673561.42,
     "dream": 1304158321.11,
-    "difference": -12050456.31
+    "difference": -14515240.31
    },
    "USD": {
     "drive": 9970111.84,
@@ -2749,11 +2749,11 @@
   {
    "vendor": "VEN000078",
    "name": "ميد شور رعاية",
-   "closingEgp": 395767.81,
+   "closingEgp": 267776.52,
    "dreamClosingEgp": 268293.19,
-   "difference": -127474.62,
-   "status": "match",
-   "note": "مطابق بقرار محمود — دفعة ديسمبر 739 صحيحة والشيت ناقصها؛ الرصيد الصحيح 268,293.19"
+   "difference": 516.67,
+   "status": "REVIEW",
+   "note": "يُراجَع — باقي سطر واحد فقط: Vendpay-00000742 (−516.67) في Drive بلا مقابل في Dream. دفعة 739 مؤكدة وظهرت في الشيت بعد تحديث 23:03."
   },
   {
    "vendor": "VEN000126",
@@ -2765,5 +2765,5 @@
    "note": "مطابق"
   }
  ],
- "closingReviewNote": "رصيد آخر المدة لكل مورد (57 موردًا): 41 مطابقًا على أساس مدفوعات Dream، 0 يُراجَع، 16 بلا سطور مدفوعات في Dream فيُعرض رصيد Drive فقط. رصيد VEN000078 الصحيح 268,293.19 (بقرار محمود: دفعة ديسمبر 739 صحيحة والشيت ناقصها). معادلة الرصيد: الختامي = الافتتاحي − المشتريات + المدفوعات + أخرى (بالجنيه)."
+ "closingReviewNote": "رصيد آخر المدة لكل مورد (57 موردًا) بعد تحديث Drive 23:03: 41 مطابقًا على أساس مدفوعات Dream، 1 يُراجَع (VEN000078: باقي سطر واحد 742 بقيمة 516.67 جنيه)، 16 بلا سطور مدفوعات في Dream فيُعرض رصيد Drive فقط. إجمالي الأرصدة الختامية الجديد 236,191,841.03 جنيه (كان 238,784,616.32). معادلة الرصيد: الختامي = الافتتاحي − المشتريات + المدفوعات + أخرى (بالجنيه)."
 }
