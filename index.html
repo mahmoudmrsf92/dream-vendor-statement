@@ -164,12 +164,12 @@
    مصادر البيانات:
    - snap.json: سحب Dream OData الكامل للفواتير (121/121) + مدفوعات موثّقة لموردين + جدول التحقق.
    - hist.json: ملف Drive «حركات الموردين.xlsx» (6,756 سطر) — كشف الحساب الكامل + المشتريات الشهرية.
-   بوابة الباسوورد (PASSWORD_GATE_PENDING): لو كان snap.json مشفّرًا بصيغة
+   بوابة الباسوورد (PASSWORD_GATE_APPLIED): snap.json و hist.json مشفّران بصيغة
    {s: salt b64, n: 310000, i: iv b64, c: ciphertext b64} (PBKDF2 310000 / SHA-256
    -> AES-GCM-256 على JSON مضغوط gzip — نفس نمط باقي الداشبوردات)، تظهر شاشة
-   الباسوورد وتُفك البيانات بنفس الباسوورد. الملفات الحالية نص صريح للمعاينة
-   المحلية فقط، والتشفير يُطبَّق لاحقًا بسكربت scripts/encrypt-snapshot.mjs
-   باستخدام DASHBOARD_PASSWORD الحقيقي — لا يوجد أي باسوورد هنا ولا مخترَع. */
+   الباسوورد وتُفك البيانات بنفس الباسوورد. التشفير مطبَّق بواسطة workflow
+   .github/workflows/lock.yml باستخدام DASHBOARD_PASSWORD — لا يوجد أي باسوورد
+   هنا ولا مخترَع. */
 var SNAP = null, HIST = null, STATUS = null, password = "";
 var nf2 = new Intl.NumberFormat("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
 var nf0 = new Intl.NumberFormat("en-US", {maximumFractionDigits: 0});
@@ -335,7 +335,7 @@ function renderSummary() {
     + '3) <strong>مشتريات الجنيه مورد بمورد (اكتمل 23:52):</strong> عدّ مباشر لكل 12,207 سطرًا مفوترًا بالجنيه: Dream 1,302,673,751.76 مقابل Drive 1,318,673,561.42 — الفرق <strong>−15,999,809.66 جنيه</strong>. 3 موردين مطابقون تمامًا (VEN000018، VEN000040، VEN000126). أكبر الفروق: VEN000057 −7,579,400 (بلا سطور أوامر مفوترة — قيود فقط)، VEN000014 −6,251,696.28، VEN000022 −1,588,944. والوحيد الذي فيه Dream أعلى من Drive بفرق كبير: VEN000045 +2,254,670.50.<br>'
     + '4) <strong>السطور غير المفوترة (00:14):</strong> 254 سطرًا بإجمالي 8,908,233.37 جنيه — منها 148 سطرًا «مستلم» 8,802,741.70. بإضافة غير المفوتر للمفوتر ينزل الفرق من −15,999,809.66 إلى <strong>−7,091,576.29 جنيه</strong>، والباقي أغلبه نبوي طنطاوي (−7,579,400، ملوش سطور أوامر أصلًا) وفتحي محمود (−4,630,027.48). ملحوظة: لا يوجد عمود للمبلغ المفوتر في سطور أوامر الشراء — فُحصت كل الأعمدة الـ 127.<br>'
     + '2) <strong>مشتريات Dream مفصولة بالعملة:</strong> اكتمل فصل الـ 14,614 سطرًا المفوترة: جنيه 1,304,158,321.11 / دولار 10,002,111.84 / يورو 158,063.92 (اليورو مطابق تمامًا). الدولار مورد بمورد: 15 من 17 مطابقين؛ الفرق +32,000 من VEN000046 و VEN000051 فقط ويساوي خصم Veninv بالدولار. الجنيه مورد بمورد لسه مفتوح (الفرق الكلي −12,050,456.31 جنيه).<br>'
-    + '3) <strong>بوابة الباسوورد:</strong> جاهزة في الكود ولم تُطبَّق بعد — تُطبَّق بسكربت scripts/encrypt-snapshot.mjs باستخدام باسوورد الداشبورد الحقيقي (DASHBOARD_PASSWORD)، وبعدها تُستبدل snap.json و hist.json بالنسخ المشفّرة.<br>'
+    + '3) <strong>بوابة الباسوورد:</strong> مطبَّقة — snap.json و hist.json مشفّران بباسوورد الداشبورد (DASHBOARD_PASSWORD) عبر workflow القفل، والبيانات تُفك بعد كتابة الباسوورد.<br>'
     + '4) <strong>المبيعات:</strong> غير متاحة بحساب المستخدم الحالي في Dream (كل كيانات المبيعات/العملاء محظورة) — لا يوجد إجمالي مبيعات في هذا الداشبورد ولم يُخترع أي رقم.<br>'
     + '5) <strong>السنوات قبل 2026:</strong> ملف Drive لا يحوي تفاصيل شهرية قبل 2026 — السنوات السابقة ممثَّلة بالأرصدة الافتتاحية (50 موردًا بتاريخ 2025-12-31) فقط.';
   document.getElementById("sumCards").innerHTML =
@@ -359,7 +359,7 @@ function renderAll() {
   var sel = document.getElementById("yearSel");
   sel.innerHTML = '<option value="">كل السنوات</option>' + years.map(function (y) { return '<option value="' + y + '"' + (y === "2026" ? " selected" : "") + '>' + y + '</option>'; }).join("");
   renderStatement(); renderPurchases(); renderSummary();
-  document.getElementById("gateBanner").innerHTML = '<span class="badge partial">بوابة الباسوورد: جاهزة ولم تُطبَّق بعد — الملفات الحالية نص صريح للمعاينة المحلية فقط</span>';
+  document.getElementById("gateBanner").innerHTML = '<span class="badge ok">بوابة الباسوورد: مطبَّقة — البيانات مشفّرة وتظهر بعد كتابة الباسوورد ✓</span>';
 }
 
 async function loadData(showErr) {
