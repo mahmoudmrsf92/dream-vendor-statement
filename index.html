@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كشف حساب الموردين — Dream</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, "Segoe UI", Tahoma, Arial, sans-serif; background: #f2f4f8; color: #1c2430; }
+  header { background: #173a5e; color: #fff; padding: 20px 24px; }
+  header h1 { margin: 0 0 6px; font-size: 24px; }
+  header p { margin: 4px 0; opacity: .9; }
+  .live { display: inline-block; background: #1faa59; color: #fff; border-radius: 20px; padding: 3px 12px; font-size: 13px; margin-top: 8px; }
+  .live .dot { display: inline-block; width: 8px; height: 8px; background: #fff; border-radius: 50%; margin-left: 6px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 40px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0; }
+  .card { background: #fff; border: 1px solid #dbe2ec; border-radius: 12px; padding: 16px; }
+  .card .num { font-size: 26px; font-weight: 800; color: #173a5e; }
+  .card .label { color: #5b6b7f; margin-top: 4px; }
+  .tabs { display: flex; gap: 8px; margin: 18px 0 0; flex-wrap: wrap; }
+  .tab-btn { border: 1px solid #173a5e; background: #fff; color: #173a5e; border-radius: 8px; padding: 10px 18px; font-size: 16px; cursor: pointer; }
+  .tab-btn.active { background: #173a5e; color: #fff; }
+  .tab { display: none; background: #fff; border: 1px solid #dbe2ec; border-radius: 12px; padding: 18px; margin-top: 12px; }
+  .tab.active { display: block; }
+  input[type="search"], select { padding: 10px 12px; font-size: 15px; border: 1px solid #c4cfdd; border-radius: 8px; margin: 10px 0 14px; }
+  input[type="search"] { width: 100%; max-width: 420px; }
+  select { min-width: 140px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e8ef; padding: 9px 8px; text-align: right; }
+  th { background: #eef2f7; }
+  td.num, th.num { text-align: left; font-variant-numeric: tabular-nums; }
+  tr.clickable { cursor: pointer; }
+  tr.clickable:hover { background: #f4f8fd; }
+  .note { background: #fff7e0; border: 1px solid #f0d48a; border-radius: 10px; padding: 12px 14px; margin: 14px 0; line-height: 1.7; }
+  .ok { background: #eafaf1; border: 1px solid #9adbb6; border-radius: 10px; padding: 12px 14px; margin: 14px 0; line-height: 1.7; }
+  .warn { background: #fdecea; border: 1px solid #f0b4ae; border-radius: 10px; padding: 12px 14px; margin: 14px 0; line-height: 1.7; }
+  .badge { display: inline-block; border-radius: 12px; padding: 2px 10px; font-size: 12px; }
+  .badge.ok { background: #1faa59; color: #fff; }
+  .badge.partial { background: #d98e00; color: #fff; }
+  .badge.pending { background: #8a97a8; color: #fff; }
+  .muted { color: #5b6b7f; }
+  .neg { color: #b3261e; }
+  #detail { border: 2px solid #173a5e; border-radius: 12px; padding: 16px; margin-top: 16px; background: #f8fbff; }
+  #gate { max-width: 480px; margin: 60px auto; background: #fff; border: 1px solid #dbe2ec; border-radius: 12px; padding: 24px; text-align: center; }
+  #gate input { width: 100%; padding: 12px; font-size: 16px; border: 1px solid #c4cfdd; border-radius: 8px; margin: 12px 0; }
+  #gate button { background: #173a5e; color: #fff; border: 0; border-radius: 8px; padding: 12px 28px; font-size: 16px; cursor: pointer; }
+  #gerr { color: #b3261e; min-height: 20px; }
+  footer { color: #5b6b7f; font-size: 13px; line-height: 1.7; margin-top: 20px; }
+  @media (max-width: 640px) { table { font-size: 12px; } header h1 { font-size: 20px; } }
+</style>
+</head>
+<body>
+<div id="gate" hidden>
+  <h2>كشف حساب الموردين — Dream</h2>
+  <p>البيانات مشفّرة — اكتب باسوورد الداشبورد لعرضها.</p>
+  <form id="gform"><input type="password" id="pw" placeholder="الباسوورد" autocomplete="current-password">
+  <br><button type="submit">فتح</button></form>
+  <p id="gerr"></p>
+</div>
+
+<div id="app" hidden>
+<header>
+  <h1>كشف حساب الموردين — Dream</h1>
+  <p>الشركة: <strong>DREM (Dream)</strong> — كشف حساب + مشتريات شهرية لكل مورد</p>
+  <p>تاريخ قطع بيانات Dream: <strong id="cutDream">2026-12-10</strong> &nbsp;|&nbsp; تاريخ قطع ملف Drive: <strong id="cutDrive">2026-12-10 16:33</strong></p>
+  <span class="live"><span class="dot"></span>الصفحة بتفحص ملفي البيانات snap.json و hist.json كل 60 ثانية</span>
+  <p id="gateBanner" style="margin-top:10px"></p>
+</header>
+
+<main>
+  <div class="cards">
+    <div class="card"><div class="num" id="cVendors">57</div><div class="label">مورد لهم حركات (من 72 في دليل الموردين)</div></div>
+    <div class="card"><div class="num" id="cPO">3,322</div><div class="label">أوامر شراء Dream (3,322 رأس / 14,868 سطر)</div></div>
+    <div class="card"><div class="num" id="cPurch">—</div><div class="label">مشتريات مسجلة صافي 2026 (جنيه)</div></div>
+    <div class="card"><div class="num" id="cPay">—</div><div class="label">مدفوعات مسجلة صافي 2026 (جنيه)</div></div>
+    <div class="card"><div class="num" id="cClose">—</div><div class="label">إجمالي الأرصدة الختامية (جنيه)</div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="statement">كشف حساب الموردين</button>
+    <button class="tab-btn" data-tab="purchases">مشتريات كل مورد بالشهر والسنة</button>
+    <button class="tab-btn" data-tab="summary">ملخص والتحقق من الأرقام</button>
+  </div>
+
+  <section class="tab active" id="tab-statement">
+    <h2>كشف حساب الموردين</h2>
+    <div class="note"><strong>قواعد الحساب (نفس داشبورد كشوف الموردين القديم):</strong> المشتريات المسجلة صافي = APPOC + Veninv − مرتجعات/خصومات APCHV. المدفوعات المسجلة صافي = Vendpay + Vcheck − الشيكات المرتدة. الرصيد الختامي = الافتتاحي + كل حركات 2026 (مشتريات ومدفوعات وتسويات GL/DIS). الأرقام هنا من ملف Drive الكامل (6,756 سطر)؛ شارة التحقق بتقول إذا كان رقم المورد ده اتطابق مع سحب Dream من الـ API ولا لسه. اضغط على أي مورد لعرض تفصيله.</div>
+    <input type="search" id="stSearch" placeholder="ابحث برقم أو اسم المورد…">
+    <table>
+      <thead><tr><th>كود المورد</th><th>اسم المورد</th><th class="num">افتتاحي (جنيه)</th><th class="num">مشتريات صافي (جنيه)</th><th class="num">مدفوعات صافي (جنيه)</th><th class="num">تسويات أخرى (جنيه)</th><th class="num">رصيد ختامي (جنيه)</th><th>تحقق Dream</th></tr></thead>
+      <tbody id="stBody"></tbody>
+    </table>
+    <div id="detail"></div>
+  </section>
+
+  <section class="tab" id="tab-purchases">
+    <h2>مشتريات كل مورد بالشهر والسنة</h2>
+    <div class="note"><strong>مصدر التبويب:</strong> ملف Drive «حركات الموردين.xlsx» — المشتريات المسجلة صافي (APPOC + Veninv − APCHV). سنة 2025 فيها سطران بس لمورد واحد (VEN000018) وصافيهم صفر؛ التفاصيل الشهرية للسنوات قبل 2026 غير موجودة في الملف، والسنوات السابقة ممثَّلة بالأرصدة الافتتاحية في تبويب كشف الحساب. فواتير Veninv وحدها (121 سطرًا) مطابقة تمامًا لسحب Dream — انظر تبويب الملخص.</div>
+    <label>السنة: <select id="yearSel"><option value="">كل السنوات</option></select></label>
+    <input type="search" id="puSearch" placeholder="ابحث برقم أو اسم المورد…">
+    <h3>الإجمالي السنوي لكل مورد</h3>
+    <table>
+      <thead><tr><th>كود المورد</th><th>اسم المورد</th><th>السنة</th><th class="num">مشتريات صافي (جنيه)</th><th class="num">مدفوعات صافي (جنيه)</th></tr></thead>
+      <tbody id="puYearBody"></tbody>
+    </table>
+    <h3>التفصيل الشهري</h3>
+    <table>
+      <thead><tr><th>كود المورد</th><th>اسم المورد</th><th>الشهر</th><th>العملة</th><th class="num">عدد السطور</th><th class="num">مشتريات صافي (عملة الحركة)</th><th class="num">مشتريات صافي (جنيه)</th></tr></thead>
+      <tbody id="puBody"></tbody>
+    </table>
+  </section>
+
+  <section class="tab" id="tab-summary">
+    <h2>ملخص والتحقق من الأرقام</h2>
+    <div id="sumCards"></div>
+    <h3>تواريخ القطع (مهمة في المقارنة)</h3>
+    <div class="note" id="cutoffNote"></div>
+    <h3>التحقق: فواتير Dream مقابل Drive (Veninv) — كل مورد</h3>
+    <div class="ok">كل مورد من الـ 14 مطابق تمامًا (الفرق صفر) على أساس عمود «Amount in transaction currency» في Drive (بعكس الإشارة) مقابل Credit − Debit في Dream.</div>
+    <table>
+      <thead><tr><th>كود المورد</th><th>اسم المورد</th><th>العملة</th><th class="num">Dream (صافي)</th><th class="num">Drive (صافي)</th><th class="num">الفرق</th><th>مطابق؟</th></tr></thead>
+      <tbody id="verInvBody"></tbody>
+    </table>
+    <p class="muted">الإجمالي العام للفواتير: Dream 8,260,976.98 = Drive 8,260,976.98 (الفرق صفر). تنبيه: المجموع «كما هو مجمّع» ويخلط العملات — دائن Dream فيه 32,000 دولار (VEN000051: 12,000، VEN000046: 20,000) والباقي جنيه؛ عمود «Amount» في Drive يحوّل الدولار للجنيه بسعر 50، فإجمالي Drive بعمود Amount مختلف (6,692,976.98) بينما عمود عملة الحركة مطابق تمامًا.</p>
+    <h3>التحقق: مدفوعات Dream مقابل Drive</h3>
+    <table>
+      <thead><tr><th>كود المورد</th><th class="num">Dream (صافي)</th><th class="num">Drive (صافي)</th><th class="num">الفرق</th><th>الحالة</th></tr></thead>
+      <tbody id="verPayBody"></tbody>
+    </table>
+    <h3>التحقق على مستوى السندات</h3>
+    <table>
+      <thead><tr><th>السند</th><th>كود المورد</th><th class="num">القيمة</th><th>مطابق؟</th><th>ملاحظة</th></tr></thead>
+      <tbody id="verVouchBody"></tbody>
+    </table>
+    <h3>اللي لسه معلّق</h3>
+    <div class="warn" id="pendingBox"></div>
+  </section>
+
+  <footer id="foot"></footer>
+</main>
+</div>
+
+<script>
+/* كشف حساب الموردين — Dream (داشبورد جديد، منفصل عن الداشبوردات القديمة).
+   مصادر البيانات:
+   - snap.json: سحب Dream OData الكامل للفواتير (121/121) + مدفوعات موثّقة لموردين + جدول التحقق.
+   - hist.json: ملف Drive «حركات الموردين.xlsx» (6,756 سطر) — كشف الحساب الكامل + المشتريات الشهرية.
+   بوابة الباسوورد (PASSWORD_GATE_PENDING): لو كان snap.json مشفّرًا بصيغة
+   {s: salt b64, n: 310000, i: iv b64, c: ciphertext b64} (PBKDF2 310000 / SHA-256
+   -> AES-GCM-256 على JSON مضغوط gzip — نفس نمط باقي الداشبوردات)، تظهر شاشة
+   الباسوورد وتُفك البيانات بنفس الباسوورد. الملفات الحالية نص صريح للمعاينة
+   المحلية فقط، والتشفير يُطبَّق لاحقًا بسكربت scripts/encrypt-snapshot.mjs
+   باستخدام DASHBOARD_PASSWORD الحقيقي — لا يوجد أي باسوورد هنا ولا مخترَع. */
+var SNAP = null, HIST = null, STATUS = null, password = "";
+var nf2 = new Intl.NumberFormat("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+var nf0 = new Intl.NumberFormat("en-US", {maximumFractionDigits: 0});
+function fmt(v) { return v == null ? "—" : nf2.format(v); }
+function fmt0(v) { return v == null ? "—" : nf0.format(v); }
+function esc(s) { return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function bytes(b64) { return Uint8Array.from(atob(b64), function (c) { return c.charCodeAt(0); }); }
+var keys = new Map();
+async function keyFor(box) {
+  var id = box.s + box.n;
+  if (!keys.has(id)) {
+    var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+    keys.set(id, await crypto.subtle.deriveKey({name: "PBKDF2", salt: bytes(box.s), iterations: box.n, hash: "SHA-256"}, base, {name: "AES-GCM", length: 256}, false, ["decrypt"]));
+  }
+  return keys.get(id);
+}
+async function openBox(box) {
+  var pt = await crypto.subtle.decrypt({name: "AES-GCM", iv: bytes(box.i)}, await keyFor(box), bytes(box.c));
+  var stream = new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return JSON.parse(await new Response(stream).text());
+}
+function isBox(o) { return o && o.s && o.i && o.c && o.n === 310000; }
+
+function vendorName(code) {
+  if (HIST && HIST.vendorMeta && HIST.vendorMeta[code]) return HIST.vendorMeta[code].name || code;
+  return code;
+}
+function dreamInv(code) {
+  if (!SNAP) return null;
+  return (SNAP.dreamInvoices || []).find(function (d) { return d.vendor === code; }) || null;
+}
+function dreamPay(code) {
+  if (!SNAP) return null;
+  return (SNAP.dreamPaymentsVerified || []).find(function (d) { return d.vendor === code; }) || null;
+}
+function verifyBadge(code) {
+  var inv = dreamInv(code), pay = dreamPay(code);
+  if (inv && pay) return '<span class="badge ok">فواتير ✓ + مدفوعات ✓</span>';
+  if (inv) return '<span class="badge ok">فواتير ✓</span>';
+  if (pay) return '<span class="badge partial">مدفوعات ✓</span>';
+  return '<span class="badge pending">لم تُتحقق من Dream بعد</span>';
+}
+
+function renderStatement() {
+  var q = (document.getElementById("stSearch").value || "").trim().toLowerCase();
+  var rows = (HIST.statement || []).filter(function (e) {
+    return !q || (e.vendor + " " + (e.name || "")).toLowerCase().indexOf(q) !== -1;
+  });
+  document.getElementById("stBody").innerHTML = rows.map(function (e) {
+    return '<tr class="clickable" data-v="' + e.vendor + '"><td>' + e.vendor + '</td><td>' + esc(e.name || "") + '</td>'
+      + '<td class="num">' + fmt(e.openingEgp) + '</td><td class="num">' + fmt(e.purchasesEgp) + '</td>'
+      + '<td class="num">' + fmt(e.paymentsEgp) + '</td><td class="num">' + fmt(e.otherEgp) + '</td>'
+      + '<td class="num">' + fmt(e.closingEgp) + '</td><td>' + verifyBadge(e.vendor) + '</td></tr>';
+  }).join("");
+  document.querySelectorAll("#stBody tr").forEach(function (tr) {
+    tr.addEventListener("click", function () { renderDetail(tr.getAttribute("data-v")); });
+  });
+}
+function renderDetail(code) {
+  var e = (HIST.statement || []).find(function (x) { return x.vendor === code; });
+  if (!e) return;
+  var inv = dreamInv(code), pay = dreamPay(code);
+  var mp = (HIST.monthlyPurchases || []).filter(function (m) { return m.vendor === code; });
+  var mpy = (HIST.monthlyPayments || []).filter(function (m) { return m.vendor === code; });
+  var h = '<h3>تفصيل المورد: ' + code + ' — ' + esc(e.name || "") + '</h3>'
+    + '<table><thead><tr><th>البند</th><th class="num">عملة الحركة</th><th class="num">بالجنيه</th></tr></thead><tbody>'
+    + '<tr><td>الرصيد الافتتاحي (' + (e.openingDate || "2025-12-31") + ')' + (e.openingCurrency ? ' — ' + e.openingCurrency : '') + '</td><td class="num">' + fmt(e.openingNative) + '</td><td class="num">' + fmt(e.openingEgp) + '</td></tr>'
+    + '<tr><td>مشتريات مسجلة صافي (' + e.purchasesRows + ' سطر)</td><td class="num">' + fmt(e.purchasesNative) + '</td><td class="num">' + fmt(e.purchasesEgp) + '</td></tr>'
+    + '<tr><td>مدفوعات مسجلة صافي (' + e.paymentsRows + ' سطر)</td><td class="num">' + fmt(e.paymentsNative) + '</td><td class="num">' + fmt(e.paymentsEgp) + '</td></tr>'
+    + '<tr><td>تسويات أخرى GL/DIS (' + e.otherRows + ' سطر)</td><td class="num">' + fmt(e.otherNative) + '</td><td class="num">' + fmt(e.otherEgp) + '</td></tr>'
+    + '<tr><td><strong>الرصيد الختامي</strong></td><td class="num"><strong>' + fmt(e.closingNative) + '</strong></td><td class="num"><strong>' + fmt(e.closingEgp) + '</strong></td></tr>'
+    + '</tbody></table>'
+    + '<p><strong>التحقق من Dream:</strong> '
+    + (inv ? 'فواتير Dream صافي ' + fmt(inv.net) + ' ' + inv.currency + ' = Drive — مطابق ✓. ' : 'فواتير Dream لهذا المورد غير موجودة في سحب الـ 121 سطرًا. ')
+    + (pay ? 'مدفوعات Dream صافي ' + fmt(pay.net) + ' جنيه — ' + (pay.status === "complete" ? 'سحب كامل، مطابق ✓.' : 'الصافي مطابق ✓ لكن عدد السطور المقروءة أقل من Drive — مطابقة صافي فقط.') : 'مدفوعات Dream لهذا المورد لسه ضمن الـ 2,098 سطر غير المجمّعة — غير موثّقة بعد.')
+    + '</p>';
+  if (mp.length) {
+    h += '<h4>مشتريات شهرية</h4><table><thead><tr><th>الشهر</th><th>العملة</th><th class="num">سطور</th><th class="num">صافي (عملة الحركة)</th><th class="num">صافي (جنيه)</th></tr></thead><tbody>'
+      + mp.map(function (m) { return '<tr><td>' + m.month + '</td><td>' + m.currency + '</td><td class="num">' + m.rows + '</td><td class="num">' + fmt(m.native) + '</td><td class="num">' + fmt(m.egp) + '</td></tr>'; }).join("") + '</tbody></table>';
+  }
+  if (mpy.length) {
+    h += '<h4>مدفوعات شهرية</h4><table><thead><tr><th>الشهر</th><th>العملة</th><th class="num">سطور</th><th class="num">صافي (عملة الحركة)</th><th class="num">صافي (جنيه)</th></tr></thead><tbody>'
+      + mpy.map(function (m) { return '<tr><td>' + m.month + '</td><td>' + m.currency + '</td><td class="num">' + m.rows + '</td><td class="num">' + fmt(m.native) + '</td><td class="num">' + fmt(m.egp) + '</td></tr>'; }).join("") + '</tbody></table>';
+  }
+  document.getElementById("detail").innerHTML = h;
+}
+
+function renderPurchases() {
+  var year = document.getElementById("yearSel").value;
+  var q = (document.getElementById("puSearch").value || "").trim().toLowerCase();
+  function matchYear(m) { return !year || m.month.indexOf(year) === 0; }
+  function matchQ(m) { return !q || (m.vendor + " " + vendorName(m.vendor)).toLowerCase().indexOf(q) !== -1; }
+  var mp = (HIST.monthlyPurchases || []).filter(function (m) { return matchYear(m) && matchQ(m); });
+  document.getElementById("puBody").innerHTML = mp.map(function (m) {
+    return '<tr><td>' + m.vendor + '</td><td>' + esc(vendorName(m.vendor)) + '</td><td>' + m.month + '</td><td>' + m.currency + '</td><td class="num">' + m.rows + '</td><td class="num">' + fmt(m.native) + '</td><td class="num">' + fmt(m.egp) + '</td></tr>';
+  }).join("");
+  var byVY = {};
+  (HIST.monthlyPurchases || []).forEach(function (m) { if (!matchYear(m) || !matchQ(m)) return;
+    var k = m.vendor + "|" + m.month.slice(0, 4);
+    byVY[k] = byVY[k] || {vendor: m.vendor, year: m.month.slice(0, 4), purch: 0};
+    byVY[k].purch += m.egp; });
+  (HIST.monthlyPayments || []).forEach(function (m) { if (!matchYear(m) || !matchQ(m)) return;
+    var k = m.vendor + "|" + m.month.slice(0, 4);
+    byVY[k] = byVY[k] || {vendor: m.vendor, year: m.month.slice(0, 4), purch: 0};
+    byVY[k].pay = (byVY[k].pay || 0) + m.egp; });
+  var yrs = Object.values(byVY).sort(function (a, b) { return (a.vendor + a.year).localeCompare(b.vendor + b.year); });
+  document.getElementById("puYearBody").innerHTML = yrs.map(function (y) {
+    return '<tr><td>' + y.vendor + '</td><td>' + esc(vendorName(y.vendor)) + '</td><td>' + y.year + '</td><td class="num">' + fmt(y.purch) + '</td><td class="num">' + fmt(y.pay || 0) + '</td></tr>';
+  }).join("");
+}
+
+function renderSummary() {
+  var g = HIST.grandTotals;
+  document.getElementById("cPurch").textContent = fmt0(g.purchasesEgp);
+  document.getElementById("cPay").textContent = fmt0(g.paymentsEgp);
+  document.getElementById("cClose").textContent = fmt0(g.closingEgp);
+  document.getElementById("cVendors").textContent = HIST.vendorsWithMovements + " / " + HIST.vendorsInMaster;
+  document.getElementById("cutoffNote").innerHTML =
+    'تاريخ قطع Dream: <strong>' + esc(SNAP.cutoffDream) + '</strong> — تاريخ قطع Drive: <strong>' + esc(SNAP.cutoffDrive) + '</strong>.'
+    + ' الفرق بين التاريخين حوالي 3.5 ساعة في نفس اليوم (2026-12-10)، ولا يوجد أي فرق ناتج عن التوقيت في الفواتير: إجمالي Dream مطابق تمامًا لإجمالي Drive وإجمالي كل مورد، فلا توجد حركة فواتير وقعت بين التاريخين. أي تحديث لايف بعد هذين التاريخين سيظهر في السحبات اللاحقة، ولو ظهر فرق مستقبلًا يُفحص أولًا إن كان سببه حركة بعد تاريخ قطع Drive قبل اعتباره اختلافًا حقيقيًا.';
+  var v = SNAP.verification;
+  document.getElementById("verInvBody").innerHTML = v.invoices.map(function (r) {
+    return '<tr><td>' + r.vendor + '</td><td>' + esc(r.name || "") + '</td><td>' + r.currency + '</td><td class="num">' + fmt(r.dreamNet) + '</td><td class="num">' + fmt(r.driveNet) + '</td><td class="num">' + fmt(r.difference) + '</td><td>' + (r.match ? '<span class="badge ok">مطابق ✓</span>' : '<span class="badge partial">فرق!</span>') + '</td></tr>';
+  }).join("");
+  document.getElementById("verPayBody").innerHTML = v.payments.map(function (r) {
+    return '<tr><td>' + r.vendor + ' — ' + esc(vendorName(r.vendor)) + '</td><td class="num">' + fmt(r.dreamNet) + '</td><td class="num">' + fmt(r.driveNet) + '</td><td class="num">' + fmt(r.difference) + '</td><td>' + esc(r.note) + '</td></tr>';
+  }).join("");
+  document.getElementById("verVouchBody").innerHTML = v.vouchers.map(function (r) {
+    return '<tr><td>' + r.voucher + '</td><td>' + r.vendor + '</td><td class="num">' + fmt(r.dream ?? r.drive) + '</td><td>' + (r.match ? '<span class="badge ok">مطابق ✓</span>' : 'فرق') + '</td><td>' + esc(r.note) + '</td></tr>';
+  }).join("");
+  document.getElementById("pendingBox").innerHTML =
+    '1) <strong>مدفوعات Dream الكاملة:</strong> 2,098 سطر من أصل 2,598 لم تُجمَّع بعد من الـ API — التجميع الكامل يحتاج أداة (إكسل / Power BI على OData) أو قائمة أرصدة الموردين من واجهة Dynamics. أرصدة كشف الحساب الحالية من Drive (الكامل) وهي الموثّقة أعلاه لموردين.<br>'
+    + '2) <strong>بوابة الباسوورد:</strong> جاهزة في الكود ولم تُطبَّق بعد — تُطبَّق بسكربت scripts/encrypt-snapshot.mjs باستخدام باسوورد الداشبورد الحقيقي (DASHBOARD_PASSWORD)، وبعدها تُستبدل snap.json و hist.json بالنسخ المشفّرة.<br>'
+    + '3) <strong>المبيعات:</strong> غير متاحة بحساب المستخدم الحالي في Dream (كل كيانات المبيعات/العملاء محظورة) — لا يوجد إجمالي مبيعات في هذا الداشبورد ولم يُخترع أي رقم.<br>'
+    + '4) <strong>النشر:</strong> لم يُنشر على GitHub بعد — الملفات محلية فقط في هذا الإصدار.<br>'
+    + '5) <strong>السنوات قبل 2026:</strong> ملف Drive لا يحوي تفاصيل شهرية قبل 2026 — السنوات السابقة ممثَّلة بالأرصدة الافتتاحية (50 موردًا بتاريخ 2025-12-31) فقط.';
+  document.getElementById("sumCards").innerHTML =
+    '<div class="cards">'
+    + '<div class="card"><div class="num">' + fmt0(g.openingEgp) + '</div><div class="label">أرصدة افتتاحية (جنيه) — 50 موردًا، 2025-12-31</div></div>'
+    + '<div class="card"><div class="num">' + fmt0(g.purchasesEgp) + '</div><div class="label">مشتريات مسجلة صافي 2026 (جنيه) — 3,395 سطر</div></div>'
+    + '<div class="card"><div class="num">' + fmt0(g.paymentsEgp) + '</div><div class="label">مدفوعات مسجلة صافي 2026 (جنيه) — 2,144 سطر</div></div>'
+    + '<div class="card"><div class="num">' + fmt0(g.otherEgp) + '</div><div class="label">تسويات أخرى GL/DIS (جنيه) — 1,167 سطر</div></div>'
+    + '<div class="card"><div class="num">' + fmt0(g.closingEgp) + '</div><div class="label">أرصدة ختامية (جنيه)</div></div>'
+    + '</div>'
+    + '<p class="muted">عدد سطور Drive: 6,756 (2026: 6,704 + 2025: 52). عدد سطور الفواتير في Dream: 121 (سحب كامل). عدد سطور المدفوعات في Dream: 2,598 (مقروء منها 500 فقط حتى الآن).</p>';
+  document.getElementById("foot").textContent =
+    'المصادر: Dream OData (شركة DREM) — سحب الفواتير الكامل 2026-12-10؛ ملف Drive «حركات الموردين.xlsx» — آخر تحديث 2026-12-10 16:33، نطاق التواريخ 2025-12-01 إلى 2026-12-09. كشف الحساب من Drive الكامل مع التحقق من Dream حيثما توفر. لا توجد مبيعات هنا — حساب المستخدم محظور من كيانات المبيعات.';
+}
+
+function renderAll() {
+  document.getElementById("cutDream").textContent = SNAP.cutoffDream;
+  document.getElementById("cutDrive").textContent = SNAP.cutoffDrive;
+  document.getElementById("cPO").textContent = fmt0(SNAP.counts.purchaseOrderHeaders);
+  var years = Array.from(new Set((HIST.monthlyPurchases || []).map(function (m) { return m.month.slice(0, 4); }))).sort();
+  var sel = document.getElementById("yearSel");
+  sel.innerHTML = '<option value="">كل السنوات</option>' + years.map(function (y) { return '<option value="' + y + '"' + (y === "2026" ? " selected" : "") + '>' + y + '</option>'; }).join("");
+  renderStatement(); renderPurchases(); renderSummary();
+  document.getElementById("gateBanner").innerHTML = '<span class="badge partial">بوابة الباسوورد: جاهزة ولم تُطبَّق بعد — الملفات الحالية نص صريح للمعاينة المحلية فقط</span>';
+}
+
+async function loadData(showErr) {
+  try {
+    var snapText = await (await fetch("snap.json", {cache: "no-store"})).text();
+    var snapObj = JSON.parse(snapText);
+    if (isBox(snapObj)) {
+      if (!password) { document.getElementById("gate").hidden = false; document.getElementById("app").hidden = true; return "gate"; }
+      SNAP = await openBox(snapObj);
+    } else { SNAP = snapObj; }
+    var histText = await (await fetch("hist.json", {cache: "no-store"})).text();
+    var histObj = JSON.parse(histText);
+    HIST = isBox(histObj) ? await openBox(histObj) : histObj;
+    try { var r = await fetch("updater-status.json", {cache: "no-store"}); if (r.ok) STATUS = await r.json(); } catch (e) {}
+    document.getElementById("gate").hidden = true;
+    document.getElementById("app").hidden = false;
+    renderAll();
+    return "ok";
+  } catch (e) {
+    if (showErr) document.getElementById("gerr").textContent = "تعذّر فتح البيانات: " + (e && e.message ? e.message : e);
+    return "err";
+  }
+}
+
+document.querySelectorAll(".tab-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
+    document.querySelectorAll(".tab").forEach(function (t) { t.classList.remove("active"); });
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.getAttribute("data-tab")).classList.add("active");
+  });
+});
+document.getElementById("stSearch").addEventListener("input", renderStatement);
+document.getElementById("puSearch").addEventListener("input", renderPurchases);
+document.getElementById("yearSel").addEventListener("change", renderPurchases);
+document.getElementById("gform").addEventListener("submit", async function (ev) {
+  ev.preventDefault();
+  password = document.getElementById("pw").value;
+  document.getElementById("gerr").textContent = "";
+  var res = await loadData(true);
+  if (res === "err") document.getElementById("gerr").textContent = "الباسوورد غلط أو البيانات مش جاهزة بعد — جرّب تاني";
+});
+loadData(false);
+setInterval(function () { if (document.getElementById("app").hidden === false) loadData(false); }, 60000);
+</script>
+</body>
+</html>
