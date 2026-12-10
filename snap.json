@@ -1,6 +1,6 @@
 {
  "generatedAt": "2026-12-10",
- "generatedAtCairo": "2026-12-10 ~22:35",
+ "generatedAtCairo": "2026-12-10 ~22:47",
  "company": "DREM",
  "companyName": "Dream",
  "source": "Dynamics 365 OData API — https://dream.operations.dynamics.com/data/ (قراءة فقط، من جلسة المتصفح)",
@@ -1672,13 +1672,13 @@
     "drivePayRows": 400,
     "dreamDebit": 859716.42,
     "drivePositive": 859716.42,
-    "dreamCredit": 445279.87,
+    "dreamCredit": 446538.75,
     "driveNegativeAbs": 446538.75,
-    "dreamNet": 414436.55,
+    "dreamNet": 413177.67,
     "driveNet": 413177.67,
-    "difference": 1258.88,
-    "match": false,
-    "note": "فرق مفتوح: مدين Dream مطابق تمامًا (859,716.42)؛ دائن Dream أقل من Drive بـ 1,258.88 جنيه — لا يوجد سطر واحد بهذا المبلغ في Drive ولا في GL، وسطور السالب كلها يناير–أغسطس 2026 (ليس فرق توقيت). يحتاج إعادة سحب آلية لسطور المورد."
+    "difference": 0.0,
+    "match": true,
+    "note": "مطابق بعد إعادة السحب: دائن Dream الصحيح 446,538.75 (وليس 445,279.87) — فرق 1,258.88 كان غلطة جمع يدوي في سحب chunk 5، والدائن الصحيح يساوي |سطور الدفع السالبة| في Drive تمامًا. الصافي 413,177.67 = Drive."
    },
    {
     "vendor": "VEN000065",
@@ -1808,7 +1808,7 @@
     "driveNet": 685790.74,
     "difference": -127474.62,
     "match": false,
-    "note": "فرق مفتوح: مدين Dream مطابق تمامًا (1,034,664.26)؛ Dream فيه 44 سطرًا دائنًا إضافيًا (127,474.62 جنيه) ليست في سطور Vendpay/Vcheck في Drive (65 سطرًا). المرجح دفعة ديسمبر بعد قطع Drive (آخر سطر للمدفوعات في Drive 2026-12-08) أو سطور مصنفة GL في Drive؛ يحتاج تواريخ/سندات سطور Dream للتأكيد."
+    "note": "الفرق مفسَّر بالكامل سطرًا بسطر (وليس توقيتًا): 58 من 103 سطور دائن مطابقة لـ Drive؛ الـ 45 سطرًا الزيادة كلها سند واحد Vendpay-00000739 (دفعة JBN-016233، بتاريخ 2026-11-30، 127,991.29 جنيه) غير موجود أصلًا في ملف Drive (0 مرة)، ويقابله سطر واحد في Drive بلا مقابل في Dream هو Vendpay-00000742 (−516.67). الصافي 44 سطرًا / 127,474.62 جنيه بالظبط. الدفعة ليست نسخة مكررة من دفعة 31 أكتوبر (10 من 45 مبلغًا مختلفًا) وتبدو دفعة حصة الشركة لشهر ديسمبر موجودة في Dream وغير موجودة في الشيت — القرار لمحمود: هل الدفعة صحيحة (رصيد Drive مبالغ فيه) أم خاطئة؟"
    },
    {
     "vendor": "VEN000126",
@@ -1879,21 +1879,6 @@
     "cause": "سطور Vendpay سالبة (7 سطور): رد دفعة 1,000,000 جنيه بتاريخ 2026-10-26 (Vendpay-00000619 «رد دفعه يوم 17-10») + 350,000 تحويلات نقدية + 31,992 + 2,100 بنود صغيرة. hist يضعها في «other» (−1,384,192 + GL ‏903,000 = −481,192) بينما Dream يخصمها من المدفوعات. كلها مؤرخة يناير–أكتوبر 2026 — ليس فرق توقيت.",
     "status": "resolved-with-explanation",
     "verdict": "matched"
-   },
-   {
-    "vendor": "VEN000062",
-    "name": "ميدي جولد رعاية",
-    "currency": "EGP",
-    "dreamRows": 400,
-    "drivePayRows": 400,
-    "dreamDebit": 859716.42,
-    "drivePositive": 859716.42,
-    "dreamCredit": 445279.87,
-    "driveNegativeAbs": 446538.75,
-    "differenceVsHistPayments": -445279.87,
-    "cause": "مدين مطابق تمامًا؛ دائن Dream أقل من Drive بـ 1,258.88 جنيه (340 سطر Vendpay سالبًا، مجموعها 446,538.75، مؤرخة يناير–أغسطس 2026 فقط — آخرها 2026-08-22 — فليس فرق توقيت، ولا يوجد سطر واحد بـ 1,258.88 في Drive ولا في GL). الأرجح خطأ جمع يدوي في تجميع الجزء الخامس من المتصفح (400 سطر) أو فرق مبلغ في سطر واحد. يحتاج إعادة سحب آلية لسطور المورد الـ 400 ومقارنة آلية.",
-    "status": "open",
-    "verdict": "open"
    },
    {
     "vendor": "VEN000078",
@@ -2031,7 +2016,8 @@
   "verdict": "not-fully-matched",
   "purchasesUsd": "15/17 vendors matched; open: VEN000046 (+20,000 USD), VEN000051 (+12,000 USD) — explained as Veninv journal USD debits",
   "purchasesEgp": "open — per-vendor EGP split not done yet; total diff -12,050,456.31 EGP",
-  "closingReview": "39 match, 2 REVIEW (VEN000062, VEN000078), 16 no-dream-payments"
+  "closingReview": "40 match, 1 REVIEW (VEN000078 — batch 739 decision needed), 16 no-dream-payments",
+  "paymentsMatched": "40/41 matched; VEN000078 explained: one Dream batch Vendpay-00000739 (45 rows, 127,991.29, 2026-11-30) absent from Drive, minus one Drive-only row Vendpay-00000742 (-516.67)"
  },
  "sales": {
   "available": false,
@@ -2638,10 +2624,10 @@
    "vendor": "VEN000062",
    "name": "ميدي جولد رعاية",
    "closingEgp": 0.0,
-   "dreamClosingEgp": 1258.88,
-   "difference": 1258.88,
-   "status": "REVIEW",
-   "note": "فرق مدفوعات Dream مقابل Drive — يُراجَع"
+   "dreamClosingEgp": 0.0,
+   "difference": 0.0,
+   "status": "match",
+   "note": "مطابق"
   },
   {
    "vendor": "VEN000063",
@@ -2767,7 +2753,7 @@
    "dreamClosingEgp": 268293.19,
    "difference": -127474.62,
    "status": "REVIEW",
-   "note": "فرق مدفوعات Dream مقابل Drive — يُراجَع"
+   "note": "يُراجَع — الفرق كله سند واحد Vendpay-00000739 (45 سطرًا، 127,991.29) في Dream وغير موجود في Drive، ناقص سطر Drive وحيد 742 (−516.67). القرار لمحمود."
   },
   {
    "vendor": "VEN000126",
@@ -2779,5 +2765,5 @@
    "note": "مطابق"
   }
  ],
- "closingReviewNote": "رصيد آخر المدة لكل مورد (57 موردًا): رصيد Drive من كشف الحساب، والرصيد المشتق من Dream = رصيد Drive + فرق مدفوعات Dream (حيث توجد مدفوعات Dream). 39 مطابقًا، 2 يُراجَعان (VEN000062: +1,258.88 جنيه، VEN000078: −127,474.62 جنيه)، 16 بلا سطور مدفوعات في Dream فيُعرض رصيد Drive فقط. معادلة الرصيد المتحقق عليها لكل الـ 57: الرصيد الختامي = الرصيد الافتتاحي − المشتريات + المدفوعات + أخرى (بالجنيه)."
+ "closingReviewNote": "رصيد آخر المدة لكل مورد (57 موردًا): 40 مطابقًا، 1 يُراجَع (VEN000078: رصيد Drive 395,767.81 مقابل Dream 268,293.19)، 16 بلا سطور مدفوعات في Dream فيُعرض رصيد Drive فقط. VEN000062 اتحلّت بإعادة السحب (غلطة جمع يدوي 1,258.88). معادلة الرصيد: الختامي = الافتتاحي − المشتريات + المدفوعات + أخرى (بالجنيه)."
 }

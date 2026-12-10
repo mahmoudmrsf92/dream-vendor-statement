@@ -1,17 +1,17 @@
 {
- "checkedAt": "2026-12-10T22:35:00+02:00",
- "checkedAtCairo": "2026-12-10 22:35",
+ "checkedAt": "2026-12-10T22:47:00+02:00",
+ "checkedAtCairo": "2026-12-10 22:47",
  "dreamInvoicePull": "complete (121/121 Veninv journal lines — subset only; full purchase match vs 14,614 invoiced PO lines is open)",
  "dreamPaymentPull": "complete (2598/2598)",
  "driveFileLastUpdate": "2026-12-10 16:33",
  "passwordGate": "pending — not applied (do not apply until matching is complete, per Mahmoud)",
- "paymentVerification": "39/41 vendors matched row-by-row; open: VEN000062 (credit short 1,258.88 EGP), VEN000078 (44 extra Dream credit rows, 127,474.62 EGP)",
+ "paymentVerification": "40/41 matched; VEN000078 explained (batch Vendpay-00000739, 45 rows, 127,991.29, absent from Drive; Drive-only row 742, -516.67)",
  "published": true,
- "publishedNote": "Local files updated 22:35 with currency split + USD per-vendor + closing review; needs re-publishing.",
+ "publishedNote": "Local files updated 22:47 (VEN000078 explained); live site from commit 9c2ab55 (22:36) needs re-publishing.",
  "purchasesVsInvoicedPO": "open — invoiced PO lines pull pending",
- "run": 3,
+ "run": 5,
  "purchasesByCurrency": "complete — EGP 1,304,158,321.11 (12,207) / USD 10,002,111.84 (2,403) / EUR 158,063.92 (4)",
  "purchasesUsdByVendor": "15/17 matched; open VEN000046 +20,000, VEN000051 +12,000 (Veninv USD debits)",
  "purchasesEgpByVendor": "open — total diff -12,050,456.31 EGP",
- "closingReview": "57 vendors: 39 match, 2 REVIEW (VEN000062, VEN000078), 16 no-dream-payments"
+ "closingReview": "57 vendors: 40 match, 1 REVIEW (VEN000078 — needs Mahmoud's decision on batch 739), 16 no-dream-payments"
 }
