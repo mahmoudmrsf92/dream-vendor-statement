@@ -61,7 +61,7 @@
 <div id="app" hidden>
 <header>
   <h1>كشف حساب الموردين — Dream</h1>
-  <p>الشركة: <strong>DREM (Dream)</strong> — كشف حساب + مشتريات شهرية لكل مورد</p>
+  <p>الشركة: <strong>DREM (Dream)</strong> — كشف حساب + مشتريات ومدفوعات شهرية لكل مورد</p>
   <p>تاريخ قطع بيانات Dream: <strong id="cutDream">2026-12-10</strong> &nbsp;|&nbsp; تاريخ قطع ملف Drive: <strong id="cutDrive">2026-12-10 16:33</strong></p>
   <span class="live"><span class="dot"></span>الصفحة بتفحص ملفي البيانات snap.json و hist.json كل 60 ثانية</span>
   <p id="gateBanner" style="margin-top:10px"></p>
@@ -79,6 +79,7 @@
   <div class="tabs">
     <button class="tab-btn active" data-tab="statement">كشف حساب الموردين</button>
     <button class="tab-btn" data-tab="purchases">مشتريات كل مورد بالشهر والسنة</button>
+    <button class="tab-btn" data-tab="payments">مدفوعات كل مورد بالشهر</button>
     <button class="tab-btn" data-tab="summary">ملخص والتحقق من الأرقام</button>
   </div>
 
@@ -107,6 +108,26 @@
     <table>
       <thead><tr><th>كود المورد</th><th>اسم المورد</th><th>الشهر</th><th>العملة</th><th class="num">عدد السطور</th><th class="num">مشتريات صافي (عملة الحركة)</th><th class="num">مشتريات صافي (جنيه)</th></tr></thead>
       <tbody id="puBody"></tbody>
+    </table>
+  </section>
+
+  <section class="tab" id="tab-payments">
+    <h2>مدفوعات كل مورد بالشهر</h2>
+    <div class="note"><strong>مصدر التبويب:</strong> ملف Drive «حركات الموردين.xlsx» — المدفوعات المسجلة صافي (Vendpay + Vcheck − الشيكات المرتدة). كل عملة لوحدها: الجنيه بالجنيه والدولار بالدولار، من غير خلط. الصفحة بتفحص ملفي البيانات كل 60 ثانية، فأي تحديث منشور يظهر لوحده من غير تحديث يدوي.</div>
+    <label>السنة: <select id="payYearSel"><option value="">كل السنوات</option></select></label>
+    <label>الشهر: <select id="payMonthSel"><option value="">كل الشهور</option><option value="01">يناير</option><option value="02">فبراير</option><option value="03">مارس</option><option value="04">أبريل</option><option value="05">مايو</option><option value="06">يونيو</option><option value="07">يوليو</option><option value="08">أغسطس</option><option value="09">سبتمبر</option><option value="10">أكتوبر</option><option value="11">نوفمبر</option><option value="12">ديسمبر</option></select></label>
+    <label>العملة: <select id="payCurrSel"><option value="">كل العملات</option><option value="EGP">جنيه</option><option value="USD">دولار</option></select></label>
+    <input type="search" id="paySearch" placeholder="ابحث برقم أو اسم المورد…">
+    <p id="payTotals" class="muted"></p>
+    <h3>الإجمالي السنوي لكل مورد</h3>
+    <table>
+      <thead><tr><th>كود المورد</th><th>اسم المورد</th><th>السنة</th><th class="num">مدفوعات صافي (جنيه)</th></tr></thead>
+      <tbody id="payYearBody"></tbody>
+    </table>
+    <h3>التفصيل الشهري</h3>
+    <table>
+      <thead><tr><th>كود المورد</th><th>اسم المورد</th><th>الشهر</th><th>العملة</th><th class="num">عدد السطور</th><th class="num">مدفوعات صافي (عملة الحركة)</th><th class="num">مدفوعات صافي (جنيه)</th></tr></thead>
+      <tbody id="payBody"></tbody>
     </table>
   </section>
 
@@ -286,6 +307,38 @@ function renderPurchases() {
   }).join("");
 }
 
+function renderPayments() {
+  var year = document.getElementById("payYearSel").value;
+  var month = document.getElementById("payMonthSel").value;
+  var curr = document.getElementById("payCurrSel").value;
+  var q = (document.getElementById("paySearch").value || "").trim().toLowerCase();
+  function match(m) {
+    if (year && m.month.indexOf(year) !== 0) return false;
+    if (month && m.month.slice(5, 7) !== month) return false;
+    if (curr && m.currency !== curr) return false;
+    if (q && (m.vendor + " " + vendorName(m.vendor)).toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  }
+  var mp = (HIST.monthlyPayments || []).filter(match).sort(function (a, b) { return (a.vendor + a.month + a.currency).localeCompare(b.vendor + b.month + b.currency); });
+  document.getElementById("payBody").innerHTML = mp.map(function (m) {
+    return '<tr><td>' + m.vendor + '</td><td>' + esc(vendorName(m.vendor)) + '</td><td>' + m.month + '</td><td>' + m.currency + '</td><td class="num">' + m.rows + '</td><td class="num">' + fmt(m.native) + '</td><td class="num">' + fmt(m.egp) + '</td></tr>';
+  }).join("");
+  var totEgp = 0, totRows = 0, byCurr = {};
+  mp.forEach(function (m) { totEgp += m.egp; totRows += m.rows; byCurr[m.currency] = (byCurr[m.currency] || 0) + m.native; });
+  var totTxt = 'المحدد: ' + mp.length + ' سطر شهري (' + totRows.toLocaleString("en-US") + ' حركة) — الإجمالي بالجنيه: ' + fmt(totEgp);
+  Object.keys(byCurr).sort().forEach(function (c) { totTxt += ' — ' + c + ': ' + fmt(byCurr[c]); });
+  document.getElementById("payTotals").textContent = totTxt;
+  var byVY = {};
+  mp.forEach(function (m) {
+    var k = m.vendor + "|" + m.month.slice(0, 4);
+    byVY[k] = byVY[k] || {vendor: m.vendor, year: m.month.slice(0, 4), pay: 0};
+    byVY[k].pay += m.egp; });
+  var yrs = Object.values(byVY).sort(function (a, b) { return (a.vendor + a.year).localeCompare(b.vendor + b.year); });
+  document.getElementById("payYearBody").innerHTML = yrs.map(function (y) {
+    return '<tr><td>' + y.vendor + '</td><td>' + esc(vendorName(y.vendor)) + '</td><td>' + y.year + '</td><td class="num">' + fmt(y.pay) + '</td></tr>';
+  }).join("");
+}
+
 function renderSummary() {
   var g = HIST.grandTotals;
   document.getElementById("cPurch").textContent = fmt0(g.purchasesEgp);
@@ -358,7 +411,10 @@ function renderAll() {
   var years = Array.from(new Set((HIST.monthlyPurchases || []).map(function (m) { return m.month.slice(0, 4); }))).sort();
   var sel = document.getElementById("yearSel");
   sel.innerHTML = '<option value="">كل السنوات</option>' + years.map(function (y) { return '<option value="' + y + '"' + (y === "2026" ? " selected" : "") + '>' + y + '</option>'; }).join("");
-  renderStatement(); renderPurchases(); renderSummary();
+  var pyears = Array.from(new Set((HIST.monthlyPayments || []).map(function (m) { return m.month.slice(0, 4); }))).sort();
+  var psel = document.getElementById("payYearSel");
+  psel.innerHTML = '<option value="">كل السنوات</option>' + pyears.map(function (y) { return '<option value="' + y + '"' + (y === "2026" ? " selected" : "") + '>' + y + '</option>'; }).join("");
+  renderStatement(); renderPurchases(); renderPayments(); renderSummary();
   document.getElementById("gateBanner").innerHTML = '<span class="badge ok">بوابة الباسوورد: مطبَّقة — البيانات مشفّرة وتظهر بعد كتابة الباسوورد ✓</span>';
 }
 
@@ -395,6 +451,10 @@ document.querySelectorAll(".tab-btn").forEach(function (btn) {
 document.getElementById("stSearch").addEventListener("input", renderStatement);
 document.getElementById("puSearch").addEventListener("input", renderPurchases);
 document.getElementById("yearSel").addEventListener("change", renderPurchases);
+document.getElementById("paySearch").addEventListener("input", renderPayments);
+document.getElementById("payYearSel").addEventListener("change", renderPayments);
+document.getElementById("payMonthSel").addEventListener("change", renderPayments);
+document.getElementById("payCurrSel").addEventListener("change", renderPayments);
 document.getElementById("gform").addEventListener("submit", async function (ev) {
   ev.preventDefault();
   password = document.getElementById("pw").value;
